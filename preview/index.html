@@ -1131,7 +1131,7 @@
 
 <div id="progApp" style="display:none"><div id="progRoot"></div></div>
 <div id="legacyApp" style="display:none">
-<div class="pg-legacybar"><button type="button" class="pg-btn" id="pgLegacyBack">← All trainings</button> <button type="button" class="pg-btn" id="pgEditBatch" style="display:none">✎ Edit this timetable</button></div>
+<div class="pg-legacybar"><button type="button" class="pg-btn" id="pgLegacyBack">← All trainings</button> <button type="button" class="pg-btn" id="pgEditBatch" style="display:none">✎ Edit this timetable</button> <button type="button" class="pg-btn" id="pgManage" style="display:none">⚙ Manage batches / templates</button></div>
 <nav class="pillnav">
   <button data-panel="dashboard" data-i18n="tab_dashboard" class="active">🏠 Dashboard</button>
   <button data-panel="attendance" data-i18n="tab_attendance">✅ Attendance</button>
@@ -4574,7 +4574,7 @@ function pgViewHome() {
   return '<div class="pg-hero"><div class="pg-eyebrow">UR ACADEMY</div><h2>New Staff Training <span class="cn" style="color:var(--gold-dark)">新员工培训</span></h2>' +
     '<p>Choose your training to open the dashboard.</p></div>' +
     '<div class="pg-grid">' + cards + (admin ? '<button class="pg-card add" data-act="add-program"><span class="plus">＋</span>Add a training type<br><small style="font-weight:500">e.g. Manager Training</small></button>' : '') + '</div>' +
-    (admin ? '<div class="pg-actions"><button class="pg-btn primary" data-go="new">＋ New training batch</button></div>' : '') +
+    (admin ? '<div class="pg-panel" style="margin-top:18px"><h3>Admin: training templates</h3><p class="hint">Create a new month from the template, or tap a training card above to open / edit / copy its batches.</p><div class="pg-actions"><button class="pg-btn primary" data-go="new">＋ New training batch (template)</button></div></div>' : '') +
     (PG_MSG ? '<p class="pg-msg ok">' + pgE(PG_MSG) + '</p>' : '');
 }
 function pgViewProgram(id) {
@@ -4754,9 +4754,14 @@ window.addEventListener('hashchange', pgRoute);
 });
 // Therapist / Consultant switch shown on the dashboard when the cohort's schedule has a "track" column.
 function pgSyncTrack() {
-  const eb = document.getElementById('pgEditBatch'); if (!eb) return;
+  const eb = document.getElementById('pgEditBatch'), mb = document.getElementById('pgManage'); if (!eb) return;
   eb.style.display = (pgAdmin() && PG_OPEN && pgFindBatch(PG_OPEN)) ? '' : 'none';
+  if (mb) mb.style.display = pgAdmin() ? '' : 'none';
 }
+let PG_WAS_ADMIN = pgAdmin();
+setInterval(function () { const a = pgAdmin(); if (a !== PG_WAS_ADMIN) { PG_WAS_ADMIN = a; pgSyncTrack(); if (!(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) && !PG_DRAFT) pgRoute(); } }, 500);
+const pgManageBtn = document.getElementById('pgManage');
+if (pgManageBtn) pgManageBtn.addEventListener('click', function () { pgGo('#home'); });
 window.syncTrackSwitch = pgSyncTrack;
 const pgEditBtn = document.getElementById('pgEditBatch');
 if (pgEditBtn) pgEditBtn.addEventListener('click', function () { if (PG_OPEN) pgGo('#edit/' + PG_OPEN); });
