@@ -4521,9 +4521,11 @@ function pgSpan(rows) { const ds = (rows || []).map(dateIsoFromCalRow).filter(Bo
 function pgPickCurrent(c) {
   const today = pgIso(new Date());
   const live = c.filter(x => x.start && x.start <= today && x.end >= today).sort((a, b) => b.start.localeCompare(a.start))[0];
-  if (live) return live;
   const soon = c.filter(x => x.start > today && pgDiff(today, x.start) <= 21).sort((a, b) => a.start.localeCompare(b.start))[0];
+  // A batch that starts within 3 weeks takes over once the running one is almost finished.
+  if (live && !(soon && pgDiff(today, live.end) <= 10)) return live;
   if (soon) return soon;
+  if (live) return live;
   return c.filter(x => x.start && x.start <= today).sort((a, b) => b.start.localeCompare(a.start))[0] || c.sort((a, b) => a.start.localeCompare(b.start))[0];
 }
 function pgOpenCurrent(progId) {
