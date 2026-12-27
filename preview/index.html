@@ -4435,7 +4435,7 @@ function pgProgram(id) { return pgPrograms().find(p => p.id === id); }
 function pgBatches() {
   const map = new Map();
   PG_BUILTIN_BATCHES.forEach(b => map.set(b.id, pgWithPresets(b)));
-  PG_STORE.batches.forEach(b => map.set(b.id, b));
+  PG_STORE.batches.forEach(b => map.set(b.id, (b.id === 'jan-2027' && b.batchLabel === undefined) ? Object.assign({}, b, { batchLabel: 'Batch 37' }) : b));
   return Array.from(map.values()).filter(b => PG_STORE.hidden.indexOf(b.id) === -1)
     .sort((a, b) => String(b.startDate || '').localeCompare(String(a.startDate || '')));
 }
