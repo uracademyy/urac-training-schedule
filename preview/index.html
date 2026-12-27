@@ -1052,6 +1052,7 @@
   .pg-track button.active { background: var(--gold-dark); border-color: var(--gold-dark); color:#fff; }
 .pg-pagebar{margin:0 0 12px;display:flex;justify-content:flex-end}.pg-exam{border:1px solid var(--border);border-radius:12px;padding:10px;margin:0 0 10px;background:#fffdf7}.pg-examhead{display:flex;gap:8px;margin-bottom:8px}.pg-examhead input{flex:1;min-width:0}.pg-exam textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--border);border-radius:8px}
 .pg-pagebar{gap:8px;flex-wrap:wrap}.pg-arow{display:grid;gap:6px;align-items:center;margin:0 0 6px}.pg-arow input{min-width:0;width:100%;box-sizing:border-box}.pg-arow span input{margin-bottom:4px}.pg-arow.hdr span{font-size:.75rem;font-weight:700;color:var(--muted);text-align:center}.pg-k-rest input,.pg-k-lunch input{background:#f3ecda}.pg-k-assessor input{background:#fbf1dc}
+.pg-sectabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}.pg-sectabs span{font-weight:700;color:var(--muted);font-size:.85rem}.pg-sectabs button{border:1px solid var(--border);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}.pg-sectabs button.on{background:var(--gold,#d9a441);color:#fff;border-color:transparent}
 </style>
 </head>
 <body>
@@ -4432,7 +4433,7 @@ function pgPrograms() { return PG_DEFAULT_PROGRAMS.concat(PG_STORE.programs); }
 function pgProgram(id) { return pgPrograms().find(p => p.id === id); }
 function pgBatches() {
   const map = new Map();
-  PG_BUILTIN_BATCHES.forEach(b => map.set(b.id, b));
+  PG_BUILTIN_BATCHES.forEach(b => map.set(b.id, pgWithPresets(b)));
   PG_STORE.batches.forEach(b => map.set(b.id, b));
   return Array.from(map.values()).filter(b => PG_STORE.hidden.indexOf(b.id) === -1)
     .sort((a, b) => String(b.startDate || '').localeCompare(String(a.startDate || '')));
@@ -4530,6 +4531,37 @@ function pgUseExams(b) {
   try { renderExams(); } catch (e) {}
 }
 let PG_ARR_ORIG = null, PG_RANK_ORIG = null;
+const PG_PRESET_BASE = '2027-01-05';
+function pgShiftText(str, n) {
+  return String(str || '').replace(/(\d{1,2})\/(\d{1,2})\/(\d{4})(\s*\((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\))?/g, function (m, d, mo, y, wd) {
+    const iso = pgAdd(y + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0'), n), dt = pgParse(iso);
+    const dow = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getDay()];
+    return dt.getDate() + '/' + (dt.getMonth() + 1) + '/' + dt.getFullYear() + (wd ? ' (' + dow + ')' : '');
+  });
+}
+function pgBlankCells(n) { return Array.from({ length: n }, () => ({ n: '', s: '' })); }
+function pgPresetExams(n) {
+  return [
+    { title: '', date: 'Week 1 (8/1/2027)', lines: 'UR Must Know / ALL\nUR Theory / Q1-18 , Q28\nZoom' },
+    { title: '', date: 'Week 3 (20/1/2027)', lines: 'Treatment : - Facewash + Makeup Removal - Oxyinfusion - Skin Renewal Whitening (SRW) / ALL\nOn Site (BM)' },
+    { title: '', date: 'Week 3 (21/1/2027)', lines: 'Customer flow\nOn Site (BM)' }
+  ].map(e => ({ title: e.title, date: pgShiftText(e.date, n), lines: e.lines }));
+}
+function pgPresetArr(n) {
+  const c = k => pgBlankCells(k);
+  const a = (arr) => ({ kind: 'assessor', slot: 'Assessor', cells: arr.map(x => ({ n: x, s: '' })).concat(pgBlankCells(2)) });
+  return [
+    { date: pgShiftText('20/1/2027 (Wed)', n), title: 'Treatment Room allocation', cols: 'Room 1, Room 2, Waiting Room, Downstairs Tagging', rows: [
+      a(['AM Nicole', 'Enna']), { kind: 'slot', slot: '1050am-11am', cells: c(4) }, { kind: 'slot', slot: '11am-12:30pm', cells: c(4) },
+      { kind: 'lunch', slot: '12:30pm-1:30pm', label: 'Lunch', cells: [] },
+      a(['AM Nicole', 'Phei Chia']), { kind: 'slot', slot: '1:40pm-3:10pm', cells: c(4) }] },
+    { date: pgShiftText('21/1/2027 (Thu)', n), title: 'Treatment Room allocation', cols: 'Scene 1, Scene 2, Scene 3, Waiting Room, Downstairs Tagging', rows: [
+      { kind: 'assessor', slot: 'Assessor', cells: [{ n: 'Enna', s: '' }, { n: 'AM Nicole', s: '' }, { n: 'Phei Chia', s: '' }, { n: '', s: '' }, { n: '', s: '' }] },
+      { kind: 'slot', slot: '1050am-11am', cells: c(5) }, { kind: 'slot', slot: '11am-11:45am', cells: c(5) },
+      { kind: 'rest', slot: '11:45am-11:55am', label: 'Rest', cells: [] }, { kind: 'slot', slot: '11:55am-12:40pm', cells: c(5) }] }
+  ];
+}
+function pgWithPresets(b) { return (b.id === 'jan-2027' && !b.exams) ? Object.assign({}, b, { exams: pgPresetExams(0), arrangement: pgPresetArr(0) }) : b; }
 function pgCols(day) { return String(day.cols || '').split(',').map(x => x.trim()).filter(Boolean); }
 function pgArrRows(b) {
   const out = [];
@@ -4539,7 +4571,7 @@ function pgArrRows(b) {
     (day.rows || []).forEach(r => {
       if (r.kind === 'assessor') cols.forEach((c, i) => { const cell = (r.cells || [])[i] || {}; if ((cell.n || '').trim() || (cell.s || '').trim()) out.push(Object.assign({}, base, { time_slot: 'Assessor', col_type: 'assessor', col_label: c, name: (cell.n || '').trim(), subject: (cell.s || '').trim() })); });
       else if (r.kind === 'rest' || r.kind === 'lunch') { if ((r.slot || '').trim()) out.push(Object.assign({}, base, { time_slot: r.slot.trim(), col_type: r.kind, col_label: '', name: (r.label || '').trim(), subject: '' })); }
-      else if ((r.slot || '').trim()) cols.forEach((c, i) => { const cell = (r.cells || [])[i] || {}; out.push(Object.assign({}, base, { time_slot: r.slot.trim(), col_type: 'room', col_label: c, name: (cell.n || '').trim(), subject: '' })); });
+      else if ((r.slot || '').trim()) cols.forEach((c, i) => { const cell = (r.cells || [])[i] || {}; out.push(Object.assign({}, base, { time_slot: r.slot.trim(), col_type: 'room', col_label: c, name: (cell.n || '').trim(), subject: (cell.s || '').trim() })); });
     });
   });
   return out;
@@ -4593,12 +4625,11 @@ function pgRoute() {
   if (parts[0] === 'p' && pgProgram(parts[1]) && pgAdmin()) html = pgViewProgram(parts[1]);
   else if (parts[0] === 'b' && pgFindBatch(parts[1])) { pgOpenBatch(pgFindBatch(parts[1]), parts[2]); return; }
   else if (parts[0] === 'new' && pgAdmin()) html = pgViewNew(parts[1]);
-  else if (parts[0] === 'edit' && pgAdmin() && PG_DRAFT && PG_DRAFT.id === parts[1]) html = pgViewEditor();
-  else if (parts[0] === 'edit' && pgAdmin() && pgFindBatch(parts[1])) { PG_DRAFT = JSON.parse(JSON.stringify(pgFindBatch(parts[1]))); PG_DRAFT.isNew = false; html = pgViewEditor(); }
+  else if (parts[0] === 'edit' && pgAdmin() && PG_DRAFT && PG_DRAFT.id === parts[1]) { if (parts[2]) PG_SEC = parts[2]; html = pgViewEditor(); }
+  else if (parts[0] === 'edit' && pgAdmin() && pgFindBatch(parts[1])) { PG_DRAFT = JSON.parse(JSON.stringify(pgFindBatch(parts[1]))); PG_DRAFT.isNew = false; PG_SEC = parts[2] || 'classes'; html = pgViewEditor(); }
   else html = pgViewHome();
   root.innerHTML = html;
   window.scrollTo(0, 0);
-  if (parts[0] === 'edit' && parts[2]) { const el = document.getElementById('pg-sec-' + parts[2]); if (el) el.scrollIntoView(); }
 }
 
 // ---- views ----
@@ -4678,24 +4709,34 @@ function pgCreateDraft() {
   const tplId = document.getElementById('pgNewTpl').value, tpl = tplId ? pgFindBatch(tplId) : null;
   if (tpl) {
     const shift = pgDiff(tpl.startDate || (tpl.days[0] || [])[0], start);
-    draft.exams = (tpl.exams || []).map(e => ({ title: e.title, date: '', lines: e.lines }));
-    draft.arrangement = (tpl.arrangement || []).map(d => ({ date: '', title: d.title, cols: d.cols, rows: (d.rows || []).map(r => ({ kind: r.kind, slot: r.slot, label: r.label, cells: (r.cells || []).map(() => ({ n: '', s: '' })) })) }));
+    draft.exams = (tpl.exams || []).map(e => ({ title: e.title, date: pgShiftText(e.date, shift), lines: e.lines }));
+    draft.arrangement = (tpl.arrangement || []).map(d => ({ date: pgShiftText(d.date, shift), title: d.title, cols: d.cols, rows: (d.rows || []).map(r => ({ kind: r.kind, slot: r.slot, label: r.label, cells: (r.cells || []).map(x => r.kind === 'assessor' ? { n: x.n, s: x.s } : { n: '', s: '' }) })) }));
     draft.days = tpl.days.map(d => {
       const iso = pgAdd(d[0], shift);
       const sess = d[3].filter(s => !(roles.length === 1 && ((roles[0] === 'therapist' && s[6] === 'consultant') || (roles[0] === 'consultant' && s[6] === 'urac')))).map(s => { const c = s.slice(); if (layout === 'single') c[6] = 'new'; return c; });
       return [iso, pgDow(iso), String(pgParse(iso).getDate()), sess];
     });
   } else {
+    const sh0 = pgDiff(PG_PRESET_BASE, start); draft.exams = pgPresetExams(sh0); draft.arrangement = pgPresetArr(sh0);
     let cur = start, n = 0;
     while (n < 15) { if (pgParse(cur).getDay() !== 0) { draft.days.push([cur, pgDow(cur), String(pgParse(cur).getDate()), []]); n++; } cur = pgAdd(cur, 1); }
   }
-  PG_DRAFT = draft; PG_MSG = '';
+  PG_DRAFT = draft; PG_MSG = ''; PG_SEC = 'classes';
   pgGo('#edit/' + draft.id);
 }
 
 // ---- builder: editor ----
 function pgOpt(arr, v) { return arr.map(x => '<option value="' + x[0] + '"' + (x[0] === v ? ' selected' : '') + '>' + x[1] + '</option>').join(''); }
+let PG_SEC = 'classes';
+const PG_SECS = [['classes', 'Schedule'], ['exams', 'Exam timetable'], ['arrangement', 'Room arrangement'], ['ranking', 'Ranking'], ['trainees', 'Trainees'], ['details', 'Batch details']];
 function pgViewEditor() {
+  let html = pgViewEditorRaw();
+  html = html.replace('<div class="pg-panel"><h3>Batch details', '<div class="pg-panel" id="pg-sec-details"><h3>Batch details');
+  PG_SECS.forEach(x => { if (x[0] !== PG_SEC) html = html.replace('id="pg-sec-' + x[0] + '"', 'id="pg-sec-' + x[0] + '" style="display:none"'); });
+  const bar = '<div class="pg-sectabs"><span>Edit:</span>' + PG_SECS.map(x => '<button type="button" class="' + (x[0] === PG_SEC ? 'on' : '') + '" data-act="sec" data-sec="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
+  return html.replace('<div class="pg-panel"', bar + '<div class="pg-panel"');
+}
+function pgViewEditorRaw() {
   const d = PG_DRAFT, both = d.layout !== 'single' && (d.roles || []).length > 1;
   const dayHtml = d.days.map((day, i) => {
     const sess = day[3].map((s, j) => {
@@ -4712,7 +4753,7 @@ function pgViewEditor() {
     const rows = (day.rows || []).map((r, ri) => {
       let cells = '';
       if (r.kind === 'rest' || r.kind === 'lunch') cells = '<input style="grid-column:2/' + (cols.length + 2) + '" data-ar="' + di + ',' + ri + ',label" value="' + pgE(r.label) + '" placeholder="' + (r.kind === 'lunch' ? 'Lunch' : 'Rest') + '">';
-      else cells = cols.map((c, ci) => { const cell = (r.cells || [])[ci] || {}; return r.kind === 'assessor' ? '<span><input data-ac="' + di + ',' + ri + ',' + ci + ',n" value="' + pgE(cell.n) + '" placeholder="Assessor"><input data-ac="' + di + ',' + ri + ',' + ci + ',s" value="' + pgE(cell.s) + '" placeholder="Subject"></span>' : '<input data-ac="' + di + ',' + ri + ',' + ci + ',n" value="' + pgE(cell.n) + '" placeholder="Trainee">'; }).join('');
+      else cells = cols.map((c, ci) => { const cell = (r.cells || [])[ci] || {}; return r.kind === 'assessor' ? '<span><input data-ac="' + di + ',' + ri + ',' + ci + ',n" value="' + pgE(cell.n) + '" placeholder="Assessor"><input data-ac="' + di + ',' + ri + ',' + ci + ',s" value="' + pgE(cell.s) + '" placeholder="Subject"></span>' : '<span><input data-ac="' + di + ',' + ri + ',' + ci + ',n" value="' + pgE(cell.n) + '" placeholder="Trainee"><input data-ac="' + di + ',' + ri + ',' + ci + ',s" value="' + pgE(cell.s) + '" placeholder="Model / subject (optional)"></span>'; }).join('');
       return '<div class="pg-arow pg-k-' + r.kind + '" style="' + grid + '"><input data-ar="' + di + ',' + ri + ',slot" value="' + pgE(r.slot) + '" placeholder="' + (r.kind === 'assessor' ? 'Assessor' : '11am-12pm') + '"' + (r.kind === 'assessor' ? ' readonly' : '') + '>' + cells + '<button class="x" data-act="rm-arow" data-i="' + di + '" data-j="' + ri + '">✕</button></div>';
     }).join('');
     const head = '<div class="pg-arow hdr" style="' + grid + '"><span></span>' + cols.map(c => '<span>' + pgE(c) + '</span>').join('') + '<span></span></div>';
@@ -4783,6 +4824,7 @@ document.addEventListener('click', function (e) {
   else if (a === 'rm-sess') pgKeepScroll(() => PG_DRAFT.days[i][3].splice(j, 1));
   else if (a === 'add-tr') pgKeepScroll(() => { PG_DRAFT.trainees = PG_DRAFT.trainees || []; PG_DRAFT.trainees.push({ name: '', outlet: '', track: (PG_DRAFT.roles || [])[0] || 'therapist' }); });
   else if (a === 'rm-tr') pgKeepScroll(() => PG_DRAFT.trainees.splice(i, 1));
+  else if (a === 'sec') { PG_SEC = t.dataset.sec; document.getElementById('progRoot').innerHTML = pgViewEditor(); window.scrollTo(0, 0); }
   else if (a === 'add-aday') pgKeepScroll(() => { PG_DRAFT.arrangement = PG_DRAFT.arrangement || []; const prev = PG_DRAFT.arrangement[PG_DRAFT.arrangement.length - 1]; PG_DRAFT.arrangement.push({ date: '', title: '', cols: prev ? prev.cols : 'Room 1, Room 2, Room 3', rows: [] }); });
   else if (a === 'rm-aday') { if (confirm('Remove this exam day?')) pgKeepScroll(() => PG_DRAFT.arrangement.splice(i, 1)); }
   else if (a === 'add-arow') pgKeepScroll(() => { const k = t.dataset.kind, day = PG_DRAFT.arrangement[i], n = pgCols(day).length; day.rows.push(k === 'assessor' ? { kind: k, slot: 'Assessor', cells: Array.from({ length: n }, () => ({ n: '', s: '' })) } : k === 'slot' ? { kind: k, slot: '', cells: Array.from({ length: n }, () => ({ n: '', s: '' })) } : { kind: k, slot: '', label: k === 'lunch' ? 'Lunch' : 'Rest', cells: [] }); });
