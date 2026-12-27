@@ -1053,6 +1053,7 @@
 .pg-pagebar{margin:0 0 12px;display:flex;justify-content:flex-end}.pg-exam{border:1px solid var(--border);border-radius:12px;padding:10px;margin:0 0 10px;background:#fffdf7}.pg-examhead{display:flex;gap:8px;margin-bottom:8px}.pg-examhead input{flex:1;min-width:0}.pg-exam textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--border);border-radius:8px}
 .pg-pagebar{gap:8px;flex-wrap:wrap}.pg-arow{display:grid;gap:6px;align-items:center;margin:0 0 6px}.pg-arow input{min-width:0;width:100%;box-sizing:border-box}.pg-arow span input{margin-bottom:4px}.pg-arow.hdr span{font-size:.75rem;font-weight:700;color:var(--muted);text-align:center}.pg-k-rest input,.pg-k-lunch input{background:#f3ecda}.pg-k-assessor input{background:#fbf1dc}
 .pg-sectabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}.pg-sectabs span{font-weight:700;color:var(--muted);font-size:.85rem}.pg-sectabs button{border:1px solid var(--border);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}.pg-sectabs button.on{background:var(--gold,#d9a441);color:#fff;border-color:transparent}
+.pg-trp{display:grid;grid-template-columns:44px 1.4fr 1fr 120px auto 28px;gap:8px;align-items:center}.pg-ph{width:44px;height:44px;border-radius:50%;background:#efe6d0;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:1.3rem}.pg-ph img{width:100%;height:100%;object-fit:cover}.pg-up{cursor:pointer;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -3153,7 +3154,7 @@ const TRAINEE_AVATAR_COLORS = ['#8a63d2', '#3fa77e', '#d1477a', '#d98a2b', '#4f9
 // Manually maintained label for whichever cohort is currently training --
 // update this whenever a new batch starts. Only shown on the most recent
 // roster block, never on past cohorts viewed via the trainer PIN.
-const CURRENT_BATCH_LABEL = "Batch 36";
+let CURRENT_BATCH_LABEL = "Batch 36"; const CURRENT_BATCH_LABEL_ORIG = CURRENT_BATCH_LABEL;
 
 function traineePhoto(name) {
   return TRAINEE_PHOTOS[(name || '').trim().toLowerCase()] || null;
@@ -4494,10 +4495,13 @@ function pgInject() {
 }
 function pgInjectTrainees(b, track) {
   MENTORS = MENTORS.filter(m => PG_MROWS.indexOf(m) === -1); PG_MROWS = [];
+  CURRENT_BATCH_LABEL = b ? (b.batchLabel || '') : CURRENT_BATCH_LABEL_ORIG;
+  if (!b) return;
+  (b.trainees || []).forEach(t => { if ((t.name || '').trim() && t.photo) TRAINEE_PHOTOS[t.name.trim().toLowerCase()] = t.photo; });
   const list = (b.trainees || []).filter(t => (t.name || '').trim() && (track === 'all' || !t.track || t.track === track || b.layout === 'single'));
   if (!list.length) return;
   let max = 0; MENTORS.forEach(m => { if (typeof m.__blockIndex === 'number' && m.__blockIndex > max) max = m.__blockIndex; });
-  list.forEach((t, i) => { const o = { No: String(i + 1), Trainees: t.name, Outlet: t.outlet || '', Position: '', Cohort: pgCohort(b), __blockIndex: max + 1 }; PG_MROWS.push(o); MENTORS.push(o); });
+  list.forEach((t, i) => { const o = { No: String(i + 1), Trainees: t.name, Outlet: t.outlet || '', Position: '', 'Class Monitor': i === 0 ? (b.classMonitor || '') : '', '班主任': i === 0 ? (b.headTeacher || '') : '', Cohort: pgCohort(b), __blockIndex: max + 1 }; PG_MROWS.push(o); MENTORS.push(o); });
 }
 function pgWhenReady(fn) { if (PG_READY) fn(); else { PG_PENDING = fn; pgGo('#legacy'); } }
 function pgAfterInit() { PG_READY = true; pgInject(); if (PG_PENDING) { const f = PG_PENDING; PG_PENDING = null; f(); } }
@@ -4517,7 +4521,7 @@ function pgOpenBatch(b, progId) {
 }
 function pgOpenLegacy(name) {
   pgWhenReady(function () {
-    TRACK_FILTER = 'all'; PG_OPEN = null; pgUseExams(null); pgUseArr(null); pgUseRank(null); MENTORS = MENTORS.filter(m => PG_MROWS.indexOf(m) === -1); PG_MROWS = [];
+    TRACK_FILTER = 'all'; PG_OPEN = null; pgInjectTrainees(null); pgUseExams(null); pgUseArr(null); pgUseRank(null); MENTORS = MENTORS.filter(m => PG_MROWS.indexOf(m) === -1); PG_MROWS = [];
     useCohort(name); pgShowDash();
   });
 }
@@ -4561,7 +4565,7 @@ function pgPresetArr(n) {
       { kind: 'rest', slot: '11:45am-11:55am', label: 'Rest', cells: [] }, { kind: 'slot', slot: '11:55am-12:40pm', cells: c(5) }] }
   ];
 }
-function pgWithPresets(b) { return (b.id === 'jan-2027' && !b.exams) ? Object.assign({}, b, { exams: pgPresetExams(0), arrangement: pgPresetArr(0) }) : b; }
+function pgWithPresets(b) { return (b.id === 'jan-2027' && !b.exams) ? Object.assign({}, b, { batchLabel: 'Batch 37', classMonitor: '', headTeacher: '', exams: pgPresetExams(0), arrangement: pgPresetArr(0) }) : b; }
 function pgCols(day) { return String(day.cols || '').split(',').map(x => x.trim()).filter(Boolean); }
 function pgArrRows(b) {
   const out = [];
@@ -4705,10 +4709,11 @@ function pgCreateDraft() {
     } else programIds = [aud.slice(2)];
   }
   const p = ym.split('-'); const title = PG_MONTHS[+p[1] - 1] + ' ' + p[0];
-  const draft = { id: 'b' + Date.now().toString(36), isNew: true, title: title, month: ym, startDate: start, programIds: programIds, roles: roles, layout: layout, meta: { holidayTitle: '', holidayNote: '', footer: 'New Staff Training · ' + title }, trainees: [], exams: [], arrangement: [], ranking: [], days: [], newProgram: newProgram };
+  const draft = { id: 'b' + Date.now().toString(36), isNew: true, title: title, month: ym, startDate: start, programIds: programIds, roles: roles, layout: layout, meta: { holidayTitle: '', holidayNote: '', footer: 'New Staff Training · ' + title }, trainees: [], batchLabel: '', classMonitor: '', headTeacher: '', exams: [], arrangement: [], ranking: [], days: [], newProgram: newProgram };
   const tplId = document.getElementById('pgNewTpl').value, tpl = tplId ? pgFindBatch(tplId) : null;
   if (tpl) {
     const shift = pgDiff(tpl.startDate || (tpl.days[0] || [])[0], start);
+    if (tpl.batchLabel) draft.batchLabel = String(tpl.batchLabel).replace(/\d+/, m => String(+m + 1));
     draft.exams = (tpl.exams || []).map(e => ({ title: e.title, date: pgShiftText(e.date, shift), lines: e.lines }));
     draft.arrangement = (tpl.arrangement || []).map(d => ({ date: pgShiftText(d.date, shift), title: d.title, cols: d.cols, rows: (d.rows || []).map(r => ({ kind: r.kind, slot: r.slot, label: r.label, cells: (r.cells || []).map(x => r.kind === 'assessor' ? { n: x.n, s: x.s } : { n: '', s: '' }) })) }));
     draft.days = tpl.days.map(d => {
@@ -4728,7 +4733,7 @@ function pgCreateDraft() {
 // ---- builder: editor ----
 function pgOpt(arr, v) { return arr.map(x => '<option value="' + x[0] + '"' + (x[0] === v ? ' selected' : '') + '>' + x[1] + '</option>').join(''); }
 let PG_SEC = 'classes';
-const PG_SECS = [['classes', 'Schedule'], ['exams', 'Exam timetable'], ['arrangement', 'Room arrangement'], ['ranking', 'Ranking'], ['trainees', 'Trainees'], ['details', 'Batch details']];
+const PG_SECS = [['classes', 'Schedule'], ['exams', 'Exam timetable'], ['arrangement', 'Room arrangement'], ['ranking', 'Ranking'], ['trainees', 'Dashboard & trainees'], ['details', 'Batch details']];
 function pgViewEditor() {
   let html = pgViewEditorRaw();
   html = html.replace('<div class="pg-panel"><h3>Batch details', '<div class="pg-panel" id="pg-sec-details"><h3>Batch details');
@@ -4747,7 +4752,9 @@ function pgViewEditorRaw() {
     const hdr = '<div class="pg-sess hdr"><span>TIME</span><span>CLASS</span><span>TYPE</span><span>TRAINER TITLE</span><span>TRAINER(S)</span><span>VENUE</span><span>' + (both ? 'WHO ATTENDS' : '') + '</span><span>NOTE</span><span></span></div>';
     return '<div class="pg-day"><div class="pg-dayhead"><input type="date" data-day="' + i + '" value="' + pgE(day[0]) + '"><span class="dow" id="pgDow' + i + '">' + pgDow(day[0]) + '</span><span class="sp"></span><button class="pg-btn small" data-act="add-sess" data-i="' + i + '">＋ Session</button><button class="pg-btn small danger" data-act="rm-day" data-i="' + i + '">Remove day</button></div>' + (day[3].length ? hdr + sess : '<div style="padding:10px 14px;color:var(--muted);font-size:.85rem">No sessions yet.</div>') + '</div>';
   }).join('');
-  const trHtml = (d.trainees || []).map((t, i) => '<div class="pg-tr"><input data-t="' + i + ',name" value="' + pgE(t.name) + '" placeholder="Trainee name"><input data-t="' + i + ',outlet" value="' + pgE(t.outlet || '') + '" placeholder="Outlet"><select data-t="' + i + ',track"' + (both ? '' : ' style="visibility:hidden"') + '>' + pgOpt([['therapist', 'Therapist'], ['consultant', 'Consultant']], t.track) + '</select><button class="x" data-act="rm-tr" data-i="' + i + '">✕</button></div>').join('');
+  const nameOpts = '<option value="">—</option>' + (d.trainees || []).filter(t => (t.name || '').trim()).map(t => '<option' + (t.name === d.classMonitor ? ' selected' : '') + '>' + pgE(t.name) + '</option>').join('') + ((d.classMonitor && !(d.trainees || []).some(t => t.name === d.classMonitor)) ? '<option selected>' + pgE(d.classMonitor) + '</option>' : '');
+  const trHtml = '<div class="pg-form" style="margin-bottom:12px"><label>Batch label shown on Dashboard<input data-b="batchLabel" value="' + pgE(d.batchLabel || '') + '" placeholder="e.g. Batch 37"></label><label>Class Monitor<select data-b="classMonitor">' + nameOpts + '</select></label><label>班主任 (head teacher)<input data-b="headTeacher" value="' + pgE(d.headTeacher || '') + '" placeholder="e.g. AM Nicole"></label></div>' +
+    (d.trainees || []).map((t, i) => '<div class="pg-tr pg-trp"><span class="pg-ph">' + (t.photo ? '<img src="' + pgE(t.photo) + '" alt="">' : '👤') + '</span><input data-t="' + i + ',name" value="' + pgE(t.name) + '" placeholder="Trainee name"><input data-t="' + i + ',outlet" value="' + pgE(t.outlet || '') + '" placeholder="Outlet"><select data-t="' + i + ',track"' + (both ? '' : ' style="visibility:hidden"') + '>' + pgOpt([['therapist', 'Therapist'], ['consultant', 'Consultant']], t.track) + '</select><label class="pg-btn small pg-up">📷 ' + (t.photo ? 'Change' : 'Photo') + '<input type="file" accept="image/*" data-photo="' + i + '" hidden></label><button class="x" data-act="rm-tr" data-i="' + i + '">✕</button></div>').join('');
   const arrHtml = (d.arrangement || []).map((day, di) => {
     const cols = pgCols(day), grid = 'grid-template-columns:110px repeat(' + Math.max(cols.length, 1) + ',minmax(90px,1fr)) 28px';
     const rows = (day.rows || []).map((r, ri) => {
@@ -4775,7 +4782,7 @@ function pgViewEditorRaw() {
     '<div class="pg-panel" id="pg-sec-exams"><h3>Exam timetable — Exams page</h3><p class="hint">One exam per box. Put each line on its own row and separate the parts with <b>/</b>, e.g. <b>11am-12pm / Sharon / UR Must Know (ALL) / Zoom</b>.</p>' + exHtml + '<div class="pg-actions"><button class="pg-btn" data-act="add-exam">＋ Add an exam</button></div></div>' +
     '<div class="pg-panel" id="pg-sec-arrangement"><h3>Treatment room arrangement — Exams page</h3><p class="hint">One block per exam day. Name the rooms, then add an <b>Assessor</b> row (who assesses each room and the subject), <b>Time slots</b> (trainee in each room) and Rest / Lunch.</p>' + arrHtml + '<div class="pg-actions"><button class="pg-btn" data-act="add-aday">＋ Add an exam day</button></div></div>' +
     '<div class="pg-panel" id="pg-sec-ranking"><h3>Ranking — Ranking page</h3><p class="hint">Points per trainee. The page sorts them highest first and shows the growing plants.</p>' + rkHtml + '<div class="pg-actions"><button class="pg-btn" data-act="add-rank">＋ Add trainee</button><button class="pg-btn" data-act="fill-rank">Fill names from the trainee list</button></div></div>' +
-    '<div class="pg-panel" id="pg-sec-trainees"><h3>Trainees — Trainers &amp; Committee page</h3><p class="hint">Shown in the Trainers &amp; Committee roster.</p>' + trHtml + '<div class="pg-actions"><button class="pg-btn" data-act="add-tr">＋ Add trainee</button></div></div>' +
+    '<div class="pg-panel" id="pg-sec-trainees"><h3>Dashboard — trainees, class monitor &amp; 班主任</h3><p class="hint">Shown on the Dashboard and the Trainers &amp; Committee roster. Tap 📷 to attach a photo (it is shrunk automatically).</p>' + trHtml + '<div class="pg-actions"><button class="pg-btn" data-act="add-tr">＋ Add trainee</button></div></div>' +
     '<div class="pg-savebar"><button class="pg-btn primary" data-act="save">Save &amp; publish</button><button class="pg-btn" data-act="preview">Save &amp; open dashboard</button><button class="pg-btn" data-go="home">Close</button><span class="pg-msg" id="pgSaveMsg"></span></div>';
 }
 function pgSetPath(o, path, v) { const k = path.split('.'); let t = o; while (k.length > 1) t = t[k.shift()]; t[k[0]] = v; }
@@ -4800,6 +4807,7 @@ function pgSave() {
   const b = pgCleanDraft();
   if (!b.days.length) { alert('Add at least one training day first.'); return false; }
   const np = b.newProgram; delete b.newProgram;
+  if (JSON.stringify(PG_STORE).length + JSON.stringify(b).length > 900000) { alert('Too much data (photos are large). Please remove a few photos and save again.'); return false; }
   if (np && !PG_STORE.programs.some(p => p.id === np.id)) PG_STORE.programs.push(np);
   const i = PG_STORE.batches.findIndex(x => x.id === b.id);
   if (i > -1) PG_STORE.batches[i] = b; else PG_STORE.batches.push(b);
@@ -4854,6 +4862,25 @@ document.addEventListener('click', function (e) {
     if (confirm('Remove this training type?')) { PG_STORE.programs = PG_STORE.programs.filter(x => x.id !== t.dataset.id); pgSaveRemote().catch(() => {}); pgGo('#home'); }
   }
 });
+function pgPhoto(file, cb) {
+  const fr = new FileReader();
+  fr.onload = function () {
+    const img = new Image();
+    img.onload = function () {
+      const S = 220, c = document.createElement('canvas'); c.width = S; c.height = S;
+      const side = Math.min(img.width, img.height), sx = (img.width - side) / 2, sy = Math.max(0, (img.height - side) / 3);
+      c.getContext('2d').drawImage(img, sx, Math.min(sy, img.height - side), side, side, 0, 0, S, S);
+      cb(c.toDataURL('image/jpeg', 0.75));
+    };
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+document.addEventListener('change', function (e) {
+  const t = e.target; if (!t || t.dataset.photo === undefined || !PG_DRAFT || !t.files || !t.files[0]) return;
+  const i = +t.dataset.photo;
+  pgPhoto(t.files[0], function (data) { PG_DRAFT.trainees[i].photo = data; pgKeepScroll(() => {}); });
+});
 function pgField(e) {
   const t = e.target; if (!document.getElementById('progApp').contains(t) || !PG_DRAFT) return;
   if (t.dataset.b) pgSetPath(PG_DRAFT, t.dataset.b, t.value);
@@ -4881,7 +4908,7 @@ function pgSyncTrack() {
 }
 let PG_WAS_ADMIN = pgAdmin();
 setInterval(function () { const a = pgAdmin(); if (a !== PG_WAS_ADMIN) { PG_WAS_ADMIN = a; pgSyncTrack(); if (!(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) && !PG_DRAFT) pgRoute(); } }, 500);
-const PG_BARS = [['panel-calendar', 'classes', 'calendar', 'Schedule'], ['panel-exams', 'exams', 'exams', 'Exam timetable'], ['panel-ranking', 'ranking', 'ranking', 'Ranking'], ['panel-mentors', 'trainees', 'mentors', 'Trainees']];
+const PG_BARS = [['panel-calendar', 'classes', 'calendar', 'Schedule'], ['panel-exams', 'exams', 'exams', 'Exam timetable'], ['panel-ranking', 'ranking', 'ranking', 'Ranking'], ['panel-mentors', 'trainees', 'mentors', 'Dashboard & trainees'], ['panel-dashboard', 'trainees', 'dashboard', 'Dashboard & trainees']];
 PG_BARS.forEach(function (x) {
   const sec = document.getElementById(x[0]); if (!sec) return;
   const bar = document.createElement('div'); bar.className = 'pg-pagebar'; bar.id = 'pgbar-' + x[1]; bar.style.display = 'none';
