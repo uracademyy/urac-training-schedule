@@ -4529,7 +4529,7 @@ function pgOpenBatch(b, progId) {
     const both = b.layout !== 'single' && (b.roles || []).length > 1;
     const track = both && (progId === 'therapist' || progId === 'consultant') ? progId : 'all';
     TRACK_FILTER = track; try { localStorage.setItem('uracTrack', track); } catch (e) {}
-    PG_OPEN = b.id; pgInject(); pgInjectTrainees(b, track); pgUseExams(b); pgUseArr(b); pgUseRank(b);
+    PG_OPEN = b.id; pgInject(); pgInjectTrainees(b, track); pgUseExams(b, track); pgUseArr(b, track); pgUseRank(b);
     useCohort(pgCohort(b)); pgShowDash();
   });
 }
@@ -4540,12 +4540,13 @@ function pgOpenLegacy(name) {
   });
 }
 let PG_EXAMS_ORIG = null;
-function pgExamRows(b) {
-  return (b.exams || []).filter(e => (e.title || '').trim() || (e.lines || '').trim()).map(e => ({ source_sheet: 'Exam Timetable', section: (e.title || '').trim(), date_header: (e.date || '').trim(), detail: String(e.lines || '').split('\n').map(x => x.trim()).filter(Boolean).join(' | ') }));
+function pgWhoOk(who, track) { return !who || who === 'all' || !track || track === 'all' || who === track; }
+function pgExamRows(b, track) {
+  return (b.exams || []).filter(e => ((e.title || '').trim() || (e.lines || '').trim()) && pgWhoOk(e.who, track)).map(e => ({ source_sheet: 'Exam Timetable', section: (e.title || '').trim(), date_header: (e.date || '').trim(), detail: String(e.lines || '').split('\n').map(x => x.trim()).filter(Boolean).join(' | ') }));
 }
-function pgUseExams(b) {
+function pgUseExams(b, track) {
   if (PG_EXAMS_ORIG === null) PG_EXAMS_ORIG = EXAMS;
-  EXAMS = b ? pgExamRows(b) : PG_EXAMS_ORIG;
+  EXAMS = b ? pgExamRows(b, track) : PG_EXAMS_ORIG;
   try { renderExams(); } catch (e) {}
 }
 let PG_ARR_ORIG = null, PG_RANK_ORIG = null;
@@ -4581,10 +4582,10 @@ function pgPresetArr(n) {
 }
 function pgWithPresets(b) { return (b.id === 'jan-2027' && !b.exams) ? Object.assign({}, b, { batchLabel: 'Batch 37', batchLabelTherapist: 'Batch 37', batchLabelConsultant: 'New Consultant', classMonitor: '', headTeacher: '', exams: pgPresetExams(0), arrangement: pgPresetArr(0) }) : b; }
 function pgCols(day) { return String(day.cols || '').split(',').map(x => x.trim()).filter(Boolean); }
-function pgArrRows(b) {
+function pgArrRows(b, track) {
   const out = [];
   (b.arrangement || []).forEach(day => {
-    if (!(day.date || '').trim()) return;
+    if (!(day.date || '').trim() || !pgWhoOk(day.who, track)) return;
     const cols = pgCols(day), base = { date_header: day.date.trim(), title: (day.title || '').trim() };
     (day.rows || []).forEach(r => {
       if (r.kind === 'assessor') cols.forEach((c, i) => { const cell = (r.cells || [])[i] || {}; if ((cell.n || '').trim() || (cell.s || '').trim()) out.push(Object.assign({}, base, { time_slot: 'Assessor', col_type: 'assessor', col_label: c, name: (cell.n || '').trim(), subject: (cell.s || '').trim() })); });
@@ -4594,9 +4595,9 @@ function pgArrRows(b) {
   });
   return out;
 }
-function pgUseArr(b) {
+function pgUseArr(b, track) {
   if (PG_ARR_ORIG === null) PG_ARR_ORIG = ARRANGEMENT;
-  ARRANGEMENT = b ? pgArrRows(b) : PG_ARR_ORIG;
+  ARRANGEMENT = b ? pgArrRows(b, track) : PG_ARR_ORIG;
   try { renderArrangement(); } catch (e) {}
 }
 function pgUseRank(b) {
@@ -4730,8 +4731,8 @@ function pgCreateDraft() {
     if (tpl.batchLabel) draft.batchLabel = String(tpl.batchLabel).replace(/\d+/, m => String(+m + 1));
     if (tpl.batchLabelTherapist) draft.batchLabelTherapist = String(tpl.batchLabelTherapist).replace(/\d+/, m => String(+m + 1));
     if (tpl.batchLabelConsultant) draft.batchLabelConsultant = tpl.batchLabelConsultant;
-    draft.exams = (tpl.exams || []).map(e => ({ title: e.title, date: pgShiftText(e.date, shift), lines: e.lines }));
-    draft.arrangement = (tpl.arrangement || []).map(d => ({ date: pgShiftText(d.date, shift), title: d.title, cols: d.cols, rows: (d.rows || []).map(r => ({ kind: r.kind, slot: r.slot, label: r.label, cells: (r.cells || []).map(x => r.kind === 'assessor' ? { n: x.n, s: x.s } : { n: '', s: '' }) })) }));
+    draft.exams = (tpl.exams || []).map(e => ({ title: e.title, date: pgShiftText(e.date, shift), lines: e.lines, who: e.who }));
+    draft.arrangement = (tpl.arrangement || []).map(d => ({ date: pgShiftText(d.date, shift), title: d.title, who: d.who, cols: d.cols, rows: (d.rows || []).map(r => ({ kind: r.kind, slot: r.slot, label: r.label, cells: (r.cells || []).map(x => r.kind === 'assessor' ? { n: x.n, s: x.s } : { n: '', s: '' }) })) }));
     draft.days = tpl.days.map(d => {
       const iso = pgAdd(d[0], shift);
       const sess = d[3].filter(s => !(roles.length === 1 && ((roles[0] === 'therapist' && s[6] === 'consultant') || (roles[0] === 'consultant' && s[6] === 'urac')))).map(s => { const c = s.slice(); if (layout === 'single') c[6] = 'new'; return c; });
@@ -4781,12 +4782,12 @@ function pgViewEditorRaw() {
       return '<div class="pg-arow pg-k-' + r.kind + '" style="' + grid + '"><input data-ar="' + di + ',' + ri + ',slot" value="' + pgE(r.slot) + '" placeholder="' + (r.kind === 'assessor' ? 'Assessor' : '11am-12pm') + '"' + (r.kind === 'assessor' ? ' readonly' : '') + '>' + cells + '<button class="x" data-act="rm-arow" data-i="' + di + '" data-j="' + ri + '">✕</button></div>';
     }).join('');
     const head = '<div class="pg-arow hdr" style="' + grid + '"><span></span>' + cols.map(c => '<span>' + pgE(c) + '</span>').join('') + '<span></span></div>';
-    return '<div class="pg-day"><div class="pg-dayhead"><input data-ad="' + di + ',date" value="' + pgE(day.date) + '" placeholder="Date, e.g. 15/1/2027 (Fri)"><input data-ad="' + di + ',title" value="' + pgE(day.title) + '" placeholder="Title (optional), e.g. Week 1 Assessment"><span class="sp"></span><button class="pg-btn small danger" data-act="rm-aday" data-i="' + di + '">Remove day</button></div>' +
+    return '<div class="pg-day"><div class="pg-dayhead"><input data-ad="' + di + ',date" value="' + pgE(day.date) + '" placeholder="Date, e.g. 15/1/2027 (Fri)"><input data-ad="' + di + ',title" value="' + pgE(day.title) + '" placeholder="Title (optional), e.g. Week 1 Assessment">' + (both ? '<select data-ad="' + di + ',who">' + pgOpt([['all', 'Everyone'], ['therapist', 'Therapist only'], ['consultant', 'Consultant only']], day.who || 'all') + '</select>' : '') + '<span class="sp"></span><button class="pg-btn small danger" data-act="rm-aday" data-i="' + di + '">Remove day</button></div>' +
       '<div style="padding:8px 14px"><label style="font-size:.8rem;color:var(--muted)">Columns (rooms), separated by commas<input data-ad="' + di + ',cols" value="' + pgE(day.cols) + '" placeholder="Room 1, Room 2, Room 3" style="width:100%"></label></div>' +
       '<div style="padding:0 14px 8px">' + head + rows + '<div class="pg-actions"><button class="pg-btn small" data-act="add-arow" data-i="' + di + '" data-kind="assessor">＋ Assessor row</button><button class="pg-btn small" data-act="add-arow" data-i="' + di + '" data-kind="slot">＋ Time slot</button><button class="pg-btn small" data-act="add-arow" data-i="' + di + '" data-kind="rest">＋ Rest</button><button class="pg-btn small" data-act="add-arow" data-i="' + di + '" data-kind="lunch">＋ Lunch</button></div></div></div>';
   }).join('') || '<div style="padding:6px 0;color:var(--muted);font-size:.85rem">No days yet.</div>';
   const rkHtml = (d.ranking || []).map((x, i) => '<div class="pg-tr"><input data-rk="' + i + ',name" value="' + pgE(x.name) + '" placeholder="Trainee name"><input data-rk="' + i + ',mark" value="' + pgE(x.mark) + '" placeholder="Points" inputmode="decimal"><span></span><button class="x" data-act="rm-rank" data-i="' + i + '">✕</button></div>').join('') || '<div style="padding:6px 0;color:var(--muted);font-size:.85rem">No scores yet.</div>';
-  const exHtml = (d.exams || []).map((e, i) => '<div class="pg-exam"><div class="pg-examhead"><input data-e="' + i + ',title" value="' + pgE(e.title) + '" placeholder="Exam name, e.g. Week 1 Assessment"><input data-e="' + i + ',date" value="' + pgE(e.date) + '" placeholder="Date, e.g. 15/1/2027 (Fri)"><button class="x" data-act="rm-exam" data-i="' + i + '">✕</button></div><textarea data-e="' + i + ',lines" rows="4" placeholder="11am-12pm / Trainee / Assessor / UR Must Know (ALL) / Zoom">' + pgE(e.lines) + '</textarea></div>').join('') || '<div style="padding:6px 0;color:var(--muted);font-size:.85rem">No exams yet.</div>';
+  const exHtml = (d.exams || []).map((e, i) => '<div class="pg-exam"><div class="pg-examhead"><input data-e="' + i + ',title" value="' + pgE(e.title) + '" placeholder="Exam name, e.g. Week 1 Assessment"><input data-e="' + i + ',date" value="' + pgE(e.date) + '" placeholder="Date, e.g. 15/1/2027 (Fri)">' + (both ? '<select data-e="' + i + ',who">' + pgOpt([['all', 'Everyone'], ['therapist', 'Therapist only'], ['consultant', 'Consultant only']], e.who || 'all') + '</select>' : '') + '<button class="x" data-act="rm-exam" data-i="' + i + '">✕</button></div><textarea data-e="' + i + ',lines" rows="4" placeholder="11am-12pm / Trainee / Assessor / UR Must Know (ALL) / Zoom">' + pgE(e.lines) + '</textarea></div>').join('') || '<div style="padding:6px 0;color:var(--muted);font-size:.85rem">No exams yet.</div>';
   return pgCrumb([{ t: 'All trainings', h: 'home' }, { t: d.isNew ? 'New batch' : 'Edit ' + d.title }]) +
     '<div class="pg-hero" style="padding-top:6px"><div class="pg-eyebrow">' + (d.isNew ? 'NEW BATCH' : 'EDIT BATCH') + '</div><h2>' + pgE(d.title) + '</h2></div>' +
     '<div class="pg-panel"><h3>Batch details</h3><p class="hint">Everything here updates the trainee dashboard directly — no Google Sheet needed.</p><div class="pg-form">' +
