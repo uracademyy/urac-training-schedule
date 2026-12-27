@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>URAC Training Program</title>
+<title>New Staff Training</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#e2a530">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="URAC Training">
+<meta name="apple-mobile-web-app-title" content="New Staff Training">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -981,6 +981,79 @@
     .sched-session-time { flex: none; }
     .sched-session-meta, .sched-session-note { margin-left: 17px; }
   }
+  /* ===== New Staff Training: home / programmes / batches / builder ===== */
+  #progApp { max-width: 1180px; margin: 0 auto; padding: 8px 20px 60px; }
+  .pg-crumb { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin: 6px 0 14px; font-size:.9rem; }
+  .pg-crumb button, .pg-btn { border:1px solid var(--border); background:#fff; color:var(--ink); border-radius:999px; padding:8px 16px; font-weight:700; cursor:pointer; font-size:.86rem; font-family:inherit; }
+  .pg-crumb button:hover, .pg-btn:hover { background: var(--gold-light); }
+  .pg-btn.primary { background: var(--gold-dark); border-color: var(--gold-dark); color:#fff; }
+  .pg-btn.primary:hover { filter: brightness(1.06); }
+  .pg-btn.danger { color:#b3283a; border-color:#efc3c9; }
+  .pg-btn.small { padding:5px 11px; font-size:.78rem; }
+  .pg-hero { padding: 30px 0 18px; }
+  .pg-eyebrow { color: var(--gold-dark); font-size:.75rem; font-weight:800; letter-spacing:.16em; }
+  .pg-hero h2 { margin:8px 0 6px; font: 700 clamp(1.9rem,5vw,2.9rem)/1.1 "Playfair Display", Georgia, serif; }
+  .pg-hero p { margin:0; color: var(--muted); max-width: 640px; line-height:1.6; }
+  .pg-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap:16px; margin-top:20px; }
+  .pg-card { position:relative; text-align:left; border:1px solid var(--border); background: var(--card); border-radius:20px; padding:22px; cursor:pointer; font-family:inherit; color:var(--ink); box-shadow:0 6px 20px rgba(74,60,34,.06); transition: transform .15s, box-shadow .15s; border-top: 6px solid var(--pg-color, var(--gold)); }
+  .pg-card:hover { transform: translateY(-3px); box-shadow:0 12px 28px rgba(74,60,34,.12); }
+  .pg-card .pg-ico { width:52px; height:52px; border-radius:16px; display:grid; place-items:center; font-size:1.6rem; background: color-mix(in srgb, var(--pg-color, var(--gold)) 16%, white); }
+  .pg-card h3 { margin:14px 0 2px; font-size:1.2rem; }
+  .pg-card .cn { color: var(--muted); font-weight:600; font-size:.9rem; }
+  .pg-card p { margin:10px 0 0; color: var(--muted); font-size:.86rem; line-height:1.5; }
+  .pg-card .pg-meta { margin-top:14px; font-size:.78rem; font-weight:800; letter-spacing:.06em; color: var(--pg-color, var(--gold-dark)); }
+  .pg-card.add { border:2px dashed var(--border); background:transparent; box-shadow:none; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:180px; color:var(--muted); font-weight:700; border-top-width:2px; }
+  .pg-card.add .plus { font-size:2rem; line-height:1; }
+  .pg-actions { display:flex; gap:10px; flex-wrap:wrap; margin: 14px 0 0; }
+  .pg-batch { display:grid; grid-template-columns: 1fr auto; gap:14px; align-items:center; border:1px solid var(--border); background:var(--card); border-radius:18px; padding:18px 20px; margin-bottom:12px; border-left: 6px solid var(--pg-color, var(--gold)); }
+  .pg-batch h3 { margin:0 0 4px; font-size:1.15rem; }
+  .pg-batch .sub { color: var(--muted); font-size:.85rem; }
+  .pg-batch .acts { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+  .pg-tag { display:inline-block; font-size:.7rem; font-weight:800; letter-spacing:.05em; padding:3px 10px; border-radius:999px; background: var(--gold-light); color: var(--gold-dark); margin-right:6px; }
+  .pg-empty { padding:34px; text-align:center; color: var(--muted); border:2px dashed var(--border); border-radius:18px; }
+  .pg-frame { width:100%; border:0; display:block; min-height:600px; background:transparent; }
+  .pg-note { padding:10px 14px; border-radius:12px; background:#fff6dc; border:1px solid #efd9a0; font-size:.84rem; margin: 10px 0; }
+  .pg-msg { font-weight:700; font-size:.85rem; margin-left:8px; }
+  .pg-msg.ok { color:#2f7a4d; } .pg-msg.warn { color:#b3283a; }
+  /* builder */
+  .pg-panel { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; margin-bottom:16px; }
+  .pg-panel h3 { margin:0 0 4px; font-size:1.1rem; }
+  .pg-panel .hint { color:var(--muted); font-size:.82rem; margin:0 0 14px; }
+  .pg-form { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  .pg-form label { display:flex; flex-direction:column; gap:5px; font-size:.78rem; font-weight:800; color: var(--muted); letter-spacing:.04em; }
+  .pg-form input, .pg-form select, .pg-form textarea, .pg-sess input, .pg-sess select, .pg-tr input, .pg-tr select { font: inherit; font-size:.9rem; font-weight:500; color:var(--ink); padding:9px 11px; border:1px solid var(--border); border-radius:10px; background:#fff; width:100%; min-width:0; }
+  .pg-form textarea { min-height:70px; resize:vertical; }
+  .pg-form .wide { grid-column: 1 / -1; }
+  .pg-radios { display:flex; flex-wrap:wrap; gap:10px; }
+  .pg-radios label { flex-direction:row; align-items:center; gap:8px; font-size:.88rem; font-weight:600; color:var(--ink); border:1px solid var(--border); border-radius:12px; padding:10px 14px; background:#fff; cursor:pointer; letter-spacing:0; }
+  .pg-radios input { width:auto; }
+  .pg-day { border:1px solid var(--border); border-radius:14px; margin-bottom:12px; overflow:hidden; background:#fff; }
+  .pg-dayhead { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 14px; background: var(--gold-light); }
+  .pg-dayhead input[type=date] { width:auto; padding:6px 9px; }
+  .pg-dayhead .dow { font-weight:800; color: var(--gold-dark); min-width:42px; }
+  .pg-dayhead .sp { flex:1; }
+  .pg-sess { display:grid; grid-template-columns: 110px minmax(160px,2fr) 100px 90px minmax(120px,1.4fr) 84px 130px minmax(100px,1fr) 34px; gap:6px; padding:8px 14px; border-top:1px solid var(--border); align-items:center; }
+  .pg-sess.hdr { font-size:.68rem; font-weight:800; letter-spacing:.07em; color:var(--muted); border-top:0; padding-bottom:0; }
+  .pg-sess .x { border:0; background:transparent; color:#b3283a; font-size:1.1rem; cursor:pointer; }
+  .pg-tr { display:grid; grid-template-columns: 2fr 1fr 1fr 34px; gap:8px; margin-bottom:8px; }
+  .pg-tr .x { border:0; background:transparent; color:#b3283a; font-size:1.1rem; cursor:pointer; }
+  .pg-savebar { position:sticky; bottom:0; z-index:5; background:rgba(250,243,224,.96); border-top:1px solid var(--border); padding:12px 4px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .pg-legacybar { padding:8px 20px 0; max-width:1180px; margin:0 auto; }
+  @media (max-width:900px) {
+    .pg-sess { grid-template-columns: 1fr 1fr; }
+    .pg-sess.hdr { display:none; }
+    .pg-batch { grid-template-columns: 1fr; }
+    .pg-batch .acts { justify-content:flex-start; }
+    .pg-tr { grid-template-columns: 1fr 1fr; }
+  }
+  .pg-track { display:inline-flex; align-items:center; gap:6px; margin-left:10px; font-size:.84rem; }
+  .pg-track .lbl { color: var(--muted); font-weight:700; }
+  .pg-track button { border:1px solid var(--border); background:#fff; border-radius:999px; padding:6px 13px; font-weight:700; cursor:pointer; font-family:inherit; font-size:.8rem; color:var(--ink); }
+  .pg-track button.active { background: var(--gold-dark); border-color: var(--gold-dark); color:#fff; }
+.pg-pagebar{margin:0 0 12px;display:flex;justify-content:flex-end}.pg-exam{border:1px solid var(--border);border-radius:12px;padding:10px;margin:0 0 10px;background:#fffdf7}.pg-examhead{display:flex;gap:8px;margin-bottom:8px}.pg-examhead input{flex:1;min-width:0}.pg-exam textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--border);border-radius:8px}
+.pg-pagebar{gap:8px;flex-wrap:wrap}.pg-arow{display:grid;gap:6px;align-items:center;margin:0 0 6px}.pg-arow input{min-width:0;width:100%;box-sizing:border-box}.pg-arow span input{margin-bottom:4px}.pg-arow.hdr span{font-size:.75rem;font-weight:700;color:var(--muted);text-align:center}.pg-k-rest input,.pg-k-lunch input{background:#f3ecda}.pg-k-assessor input{background:#fbf1dc}
+.pg-sectabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}.pg-sectabs span{font-weight:700;color:var(--muted);font-size:.85rem}.pg-sectabs button{border:1px solid var(--border);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}.pg-sectabs button.on{background:var(--gold,#d9a441);color:#fff;border-color:transparent}
+.pg-trp{display:grid;grid-template-columns:44px 1.4fr 1fr 120px auto 28px;gap:8px;align-items:center}.pg-ph{width:44px;height:44px;border-radius:50%;background:#efe6d0;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:1.3rem}.pg-ph img{width:100%;height:100%;object-fit:cover}.pg-up{cursor:pointer;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -988,7 +1061,7 @@
 <div class="site-gate-overlay" id="siteGateOverlay">
   <div class="site-gate-card">
     <div class="site-gate-icon">🔒</div>
-    <h2 data-i18n="gate_title">Welcome to URAC Training</h2>
+    <h2 data-i18n="gate_title">Welcome to New Staff Training</h2>
     <p data-i18n="gate_sub">Please select your role and enter the password to continue.</p>
     <select id="siteGateRole" class="site-gate-role-select">
       <option value="trainee">Trainee</option>
@@ -1013,11 +1086,11 @@
 </script>
 
 <header class="topbar">
-  <div class="brand">
+  <div class="brand" id="brandHome" style="cursor:pointer" title="All trainings">
     <div class="avatar">U</div>
     <div>
-      <h1>URAC Training <span class="cn">培训项目</span></h1>
-      <p class="tagline">Training calendar · exam schedule · mentor directory · self-study syllabus</p>
+      <h1>New Staff Training <span class="cn">新员工培训</span></h1>
+      <p class="tagline">Training timetables · trainees · exams · trainers</p>
     </div>
   </div>
   <div class="icons">
@@ -1060,6 +1133,9 @@
   </div>
 </div>
 
+<div id="progApp" style="display:none"><div id="progRoot"></div></div>
+<div id="legacyApp" style="display:none">
+<div class="pg-legacybar"><button type="button" class="pg-btn" id="pgLegacyBack">← All trainings</button> <button type="button" class="pg-btn" id="pgEditBatch" style="display:none">✎ Edit this timetable</button> <button type="button" class="pg-btn" id="pgManage" style="display:none">⚙ Manage batches / templates</button></div>
 <nav class="pillnav">
   <button data-panel="dashboard" data-i18n="tab_dashboard" class="active">🏠 Dashboard</button>
   <button data-panel="attendance" data-i18n="tab_attendance">✅ Attendance</button>
@@ -1364,6 +1440,7 @@
 
 
 </main>
+</div><!-- /legacyApp -->
 
 <!-- Miao Miao floating chat widget -- fixed to the bottom-right corner on
      every panel/page (not just one tab) so trainees can reach it from
@@ -1502,7 +1579,7 @@ const I18N = {
     plant_stage_7: 'First Bloom',
     plant_stage_8: 'Beautiful Bloom',
     plant_stage_9: 'Flourishing Garden',
-    gate_title: 'Welcome to URAC Training',
+    gate_title: 'Welcome to New Staff Training',
     gate_sub: 'Please enter the password to continue.',
     gate_error: 'Incorrect password. Please try again.',
     gate_submit: 'Enter',
@@ -1634,7 +1711,7 @@ const I18N = {
     plant_stage_7: '初次绽放',
     plant_stage_8: '盛放之花',
     plant_stage_9: '繁花盛开',
-    gate_title: '欢迎使用 URAC 培训平台',
+    gate_title: '欢迎使用新员工培训平台',
     gate_sub: '请输入密码以继续。',
     gate_error: '密码错误，请重试。',
     gate_submit: '进入',
@@ -1795,7 +1872,7 @@ function saveRemoteRoleConfig(nextPasswords, nextPanels) {
     passwords: nextPasswords !== undefined ? nextPasswords : (current.passwords || {}),
     panels: nextPanels !== undefined ? nextPanels : (current.panels || {})
   };
-  return fetch(FIRESTORE_DOC_URL, {
+  return fetch(FIRESTORE_DOC_URL + '&updateMask.fieldPaths=adminKey&updateMask.fieldPaths=passwords&updateMask.fieldPaths=panels', {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ fields: toFsFields(payload) })
@@ -2142,7 +2219,7 @@ function populateCohortSelect() {
     return ca - cb;
   });
   if (!isAdminUnlocked()) {
-    names = names.filter(n => n.toLowerCase().includes('current') || (!isCohortPast(n) && !isCohortFuture(n)));
+    names = names.filter(n => n.toLowerCase().includes('current') || n === FORCED_COHORT || (!isCohortPast(n) && !isCohortFuture(n)));
     // If the sheet still has an older "(current)" cohort next to a newer one,
     // trainees only get the newest.
     const newest = latestCurrentCohort(names);
@@ -2229,7 +2306,7 @@ function renderCalendar() {
   // Self-study (e-learning pre-work) week isn't an on-site/zoom session week,
   // so it's excluded from the Schedule tab entirely -- trainees do this on
   // their own before the tracked training days begin.
-  const rows = (CALENDAR[cohort] || []).filter(r => !/SELF STUDY WEEK/i.test(r.week || ''));
+  const rows = (CALENDAR[cohort] || []).filter(r => !/SELF STUDY WEEK/i.test(r.week || '') && trackOk(r));
   const body = document.getElementById('calendarBody');
   body.innerHTML = '';
 
@@ -2636,15 +2713,39 @@ let currentCohortName = null;
 
 // Of the cohorts marked "(current)", returns the one that starts latest (so a
 // newly added Dec cohort wins over a finished Oct one still tagged current).
+let FORCED_COHORT = null;
+let TRACK_FILTER = (function () { try { return localStorage.getItem('uracTrack') || 'all'; } catch (e) { return 'all'; } })();
+// Calendar rows may carry a "track" column (Therapist / Consultant / blank = shared).
+function trackOk(r) {
+  const t = ((r && r.track) || '').trim().toLowerCase();
+  return !t || TRACK_FILTER === 'all' || t === TRACK_FILTER;
+}
 function latestCurrentCohort(names) {
-  let best = null, bestStart = '';
-  (names || []).forEach(n => {
-    if (!n.toLowerCase().includes('current')) return;
+  names = names || [];
+  if (FORCED_COHORT && names.indexOf(FORCED_COHORT) !== -1) return FORCED_COHORT;
+  const todayIso = TODAY.getFullYear() + '-' + String(TODAY.getMonth() + 1).padStart(2, '0') + '-' + String(TODAY.getDate()).padStart(2, '0');
+  let best = null, bestStart = '', bestStarted = false;
+  names.forEach(n => {
     const ds = (CALENDAR[n] || []).map(dateIsoFromCalRow).filter(Boolean).sort();
-    const start = ds[0] || '';
-    if (best === null || start > bestStart) { best = n; bestStart = start; }
+    const start = ds[0] || '', end = ds[ds.length - 1] || '';
+    const started = !!start && start <= todayIso;
+    // "Current" = labelled so, or has begun and not finished yet.
+    if (!n.toLowerCase().includes('current') && !(started && end >= todayIso)) return;
+    // Prefer the newest cohort that has already begun; fall back to an upcoming one only if none has.
+    if (best === null || (started && !bestStarted) || (started === bestStarted && start > bestStart)) { best = n; bestStart = start; bestStarted = started; }
   });
   return best;
+}
+function useCohort(name) {
+  FORCED_COHORT = name || null;
+  currentCohortName = latestCurrentCohort(Object.keys(CALENDAR)) || currentCohortName;
+  populateCohortSelect(); renderCalendar(); renderDashboard();
+  if (typeof syncTrackSwitch === 'function') syncTrackSwitch();
+}
+function setTrackFilter(v) {
+  TRACK_FILTER = v; try { localStorage.setItem('uracTrack', v); } catch (e) {}
+  renderCalendar(); renderDashboard();
+  if (typeof syncTrackSwitch === 'function') syncTrackSwitch();
 }
 
 // Strips the internal "Cohort - " prefix and "Cohort" wording from a raw
@@ -2712,7 +2813,7 @@ function renderDashboard() {
   );
 
   const todayRows = (CALENDAR[currentCohortName] || []).filter(
-    r => dateIsoFromCalRow(r) === todayIso && r.activity && !/lunch|break/i.test(r.activity)
+    r => trackOk(r) && dateIsoFromCalRow(r) === todayIso && r.activity && !/lunch|break/i.test(r.activity)
   );
 
   let nextExamDate = null;
@@ -2724,7 +2825,7 @@ function renderDashboard() {
   // The Exams sheet doesn't always list the current cohort's assessments, so
   // also read them straight from this cohort's schedule ("... ASSESSMENT ...").
   (CALENDAR[currentCohortName] || []).forEach(r => {
-    if (!/assessment/i.test(r.activity || '')) return;
+    if (!trackOk(r) || !/assessment/i.test(r.activity || '')) return;
     const iso = dateIsoFromCalRow(r);
     if (!iso) return;
     const d = new Date(parseInt(iso.slice(0, 4), 10), parseInt(iso.slice(5, 7), 10) - 1, parseInt(iso.slice(8, 10), 10));
@@ -3053,7 +3154,7 @@ const TRAINEE_AVATAR_COLORS = ['#8a63d2', '#3fa77e', '#d1477a', '#d98a2b', '#4f9
 // Manually maintained label for whichever cohort is currently training --
 // update this whenever a new batch starts. Only shown on the most recent
 // roster block, never on past cohorts viewed via the trainer PIN.
-const CURRENT_BATCH_LABEL = "Batch 36";
+let CURRENT_BATCH_LABEL = "Batch 36"; const CURRENT_BATCH_LABEL_ORIG = CURRENT_BATCH_LABEL;
 
 function traineePhoto(name) {
   return TRAINEE_PHOTOS[(name || '').trim().toLowerCase()] || null;
@@ -4147,7 +4248,7 @@ function answerQuestion(qRaw) {
   // ----- Today's schedule -----
   if (/today|今天/.test(q)) {
     const todayIso = TODAY.getFullYear() + '-' + String(TODAY.getMonth() + 1).padStart(2, '0') + '-' + String(TODAY.getDate()).padStart(2, '0');
-    const rows = (CALENDAR[currentCohortName] || []).filter(r => dateIsoFromCalRow(r) === todayIso && r.activity && !/lunch|break/i.test(r.activity));
+    const rows = (CALENDAR[currentCohortName] || []).filter(r => trackOk(r) && dateIsoFromCalRow(r) === todayIso && r.activity && !/lunch|break/i.test(r.activity));
     if (!rows.length) return t.ask_ans_today_none;
     const header = t.ask_ans_today_header.replace('{n}', rows.length);
     const lines = rows.map(r => '• ' + (r.time_slot ? r.time_slot + ' ' : '') + r.activity.split('\n')[0]);
@@ -4253,10 +4354,12 @@ async function init() {
     console.warn('Could not load live Ranking sheet, using offline snapshot.', err);
     RANKING = FALLBACK_RANKING;
   }
+  if (window.pgInject) pgInject();
   populateCohortSelect();
   populateRosterCohortSelect();
   updateTrainerViewBtn();
   currentCohortName = latestCurrentCohort(cohortNames) || cohortNames[0];
+  setTimeout(function(){ if (window.pgAfterInit) pgAfterInit(); }, 30);
   renderCalendar();
   renderExams();renderArrangement();
   renderMentors();
@@ -4273,6 +4376,577 @@ async function init() {
   }
 }
 init();
+</script>
+<script>
+// ===== New Staff Training: programmes, batches, timetable viewer, builder =====
+const PG_BUILTIN_BATCHES = [{"id": "jan-2027", "title": "January 2027", "month": "2027-01", "startDate": "2027-01-05", "programIds": ["therapist", "consultant"], "roles": ["therapist", "consultant"], "layout": "lanes", "meta": {"holidayTitle": "1 January — dates kept free", "holidayNote": "New Year’s Day falls before training starts · Thaipusam (22 Jan) is a working day for us, so decision & graduation stay on Fri 22 Jan", "footer": "New Staff Training · January 2027 · New Staff Training = shared classes · URAC Training = therapist-only · Consultant Training = consultant-only. Consultant-only days 11am–7pm; on job briefing 10:45–11am on 18–21 Jan; debrief 6:45–7pm on 18–20 Jan."}, "trainees": [], "days": [["2027-01-05", "TUE", "5", [["11am–1pm", "Zoom Orientation", "theory", "LPO", "Dr Lim Jia Ying (Jem)", "Zoom", "new"], ["2–4pm", "UR Must Know & ISO Briefing", "theory", "CEO", "Dr Fong Toh Jeng", "Zoom", "new"], ["4–6:30pm", "5项管理", "theory", "COO", "Dr Tan Soo Hua (Jaye)", "Zoom", "new"]]], ["2027-01-06", "WED", "6", [["11am–1pm", "DISC Personality", "theory", "CPO", "Dr Ng Chia Wen (Jovyn)", "Zoom", "new"], ["2–3:30pm", "Skin Anatomy & Physiology", "theory", "LOO", "Dr Lim Wen Xuan", "Zoom", "new"], ["3:30–5pm", "UV Light, Sunblock & Skin Pigmentation", "theory", "LOO", "Dr Lim Wen Xuan", "Zoom", "new"], ["5–7pm", "Oxyinfusion & SRW Treatment", "theory", "AM", "Sharon Ng San Foo", "Zoom", "new"]]], ["2027-01-07", "THU", "7", [["11am–1pm", "Therapist 靶心能力 & Customer Flow", "theory", "VPO", "Dr Nicole Ng I", "Zoom", "new"], ["2–3pm", "Skin Care Knowledge", "theory", "Consultant", "Margaret Chin Siew Theng", "Zoom", "new"], ["3–4pm", "Quad-X Advanced 4B Skin Pigmentation System", "theory", "LPO", "Dr Lim Jia Ying (Jem)", "Zoom", "new"]]], ["2027-01-08", "FRI", "8", [["11am–1pm", "Group Revision", "theory", "AM", "Sharon Ng San Foo", "Zoom", "new"]]], ["2027-01-09", "SAT", "9", [["9:30–10:30am", "读书会 (Weekly Reading)", "theory", "LPO", "Dr Lim Jia Ying (Jem)", "Zoom", "new"], ["11am–7pm", "Theory Assessment (General Knowledge)", "exam", "AM", "Sharon Ng San Foo, Nicole Yee Wei Ting, Phei Chia", "Zoom", "new"]]], ["2027-01-11", "MON", "11", [["", "Travel", "theory", "", "", "", "new"]]], ["2027-01-12", "TUE", "12", [["11am–1pm", "HQ Orientation", "practical", "LPO", "Dr Lim Jia Ying (Jem)", "Onsite", "new"], ["2–5pm", "Customer Flow Made Simple", "practical", "Consultant", "Chai Xin Jie (Katherine)", "Onsite", "urac"], ["2–5pm", "Consultant Flow Made Simple", "practical", "AM", "Nicole Yee Wei Ting", "Onsite", "consultant"], ["5–7pm", "5 Angle Photo Taking & AI Skin Analysis (Demo & Role Play)", "practical", "Consultant", "Chai Xin Jie (Katherine)", "Onsite", "new"]]], ["2027-01-13", "WED", "13", [["11am–7pm", "Face Washing & SRW — Demo & Role Play", "practical", "Consultant / Therapist", "Law Yi Ern (Enna) / Margaret Chin Siew Theng", "Onsite", "new"]]], ["2027-01-14", "THU", "14", [["11am–7pm", "SRW & Oxyinfusion — Demo & Role Play 1", "practical", "Consultant / Therapist", "Chan Ai Mei / Chai Xin Jie (Katherine)", "Onsite", "urac"], ["11am–3pm", "New Customer Flow — Demo & Role Play", "practical", "Consultant", "Khoo Wei Sin (Janice)", "Onsite", "consultant"], ["3–7pm", "Existing Customer Flow — Role Play", "practical", "Consultant", "Khoo Wei Sin (Janice)", "Onsite", "consultant"]]], ["2027-01-15", "FRI", "15", [["11am–7pm", "SRW & Oxyinfusion — Role Play 2", "practical", "Consultant / Therapist", "Ng Shi Hui (Tiffany) / Queenie", "Onsite", "urac"], ["11am–3pm", "Full Run: Flow + Treatment + POS", "practical", "Consultant", "Phei Chia", "Onsite", "consultant"], ["3–7pm", "Treatment Practice & Review", "practical", "Trainer", "Phei Chia", "Onsite", "consultant"]]], ["2027-01-16", "SAT", "16", [["9:30–10:30am", "读书会 (Weekly Reading)", "theory", "LPO", "Dr Lim Jia Ying (Jem)", "Zoom", "new"], ["11am–1pm", "POS System — Demo & Role Play", "practical", "AM", "Nicole Yee Wei Ting", "Onsite", "urac"], ["11am–3pm", "Treatment Exam", "exam", "Trainer", "Phei Chia", "Onsite", "consultant"], ["2–5pm", "Clinic Attachment", "practical", "AM", "Nicole Yee Wei Ting", "Onsite", "urac"], ["3–5pm", "POS Practice & Mentor Review", "practical", "Trainer", "Phei Chia", "Onsite", "consultant"], ["5–7pm", "URAC Study Group & Align", "practical", "CPO", "Dr Ng Chia Wen (Jovyn)", "Onsite", "new"]]], ["2027-01-18", "MON", "18", [["10:45–11am", "On Job Briefing", "practical", "Consultant", "Wennie", "Onsite", "consultant", "Today's customers · closing target · one focus point"], ["11am–7pm", "SRW & Oxyinfusion — Role Play 3", "practical", "Consultant / Therapist", "Ng Shi Hui (Tiffany) / Margaret Chin Siew Theng", "Onsite", "urac"], ["11am–3pm", "New Customer · Close AA", "practical", "Consultant", "Wennie", "Onsite", "consultant"], ["3–7pm", "Existing Customer · Close BB", "practical", "Consultant", "Wennie", "Onsite", "consultant", "Debrief 6:45–7pm"]]], ["2027-01-19", "TUE", "19", [["10:45–11am", "On Job Briefing", "practical", "Consultant", "Khoo Wei Sin (Janice)", "Onsite", "consultant", "Today's customers · closing target · one focus point"], ["11am–7pm", "SRW & Oxyinfusion — Role Play 4", "practical", "Consultant / Therapist", "Law Yi Ern (Enna) / Chan Ai Mei", "Onsite", "urac"], ["11am–3pm", "New Customer · Close AA+BB", "practical", "Consultant", "Khoo Wei Sin (Janice)", "Onsite", "consultant"], ["3–7pm", "Existing Customer · Close Pro", "practical", "Consultant", "Khoo Wei Sin (Janice)", "Onsite", "consultant", "Debrief 6:45–7pm"]]], ["2027-01-20", "WED", "20", [["10:45–11am", "On Job Briefing", "practical", "Consultant", "Phei Chia", "Onsite", "consultant", "Today's customers · closing target · one focus point"], ["11am–7pm", "Hands-on Assessment", "exam", "Trainer", "Janice", "Onsite", "urac"], ["11am–3pm", "New Customer · Close AA+BB+Pro", "practical", "Consultant", "Phei Chia", "Onsite", "consultant"], ["3–7pm", "Existing Customer · Close BB or Pro (Mixed)", "practical", "Consultant", "Phei Chia", "Onsite", "consultant", "Debrief 6:45–7pm"]]], ["2027-01-21", "THU", "21", [["10:45–11am", "On Job Briefing", "practical", "Trainer", "Phei Chia", "Onsite", "consultant", "Today's customers · closing target · one focus point"], ["11am–7pm", "Customer Flow Made Simple", "practical", "AM", "Nicole Yee Wei Ting", "Onsite", "urac"], ["11am–3pm", "Shadow Senior Consultant & Assisted Close with a Real Customer", "practical", "Trainer", "Phei Chia", "Onsite", "consultant"], ["3–7pm", "Closing Exam: New + Existing", "exam", "Trainer", "Phei Chia", "Onsite", "consultant"]]], ["2027-01-22", "FRI", "22", [["11am–1pm", "Customer Flow Assessment (On Site)", "exam", "AM / Consultant", "Nicole Yee Wei Ting / Law Yi Ern (Enna)", "Onsite", "urac"], ["11am–1pm", "Final Assessment & Sign-off with Manager", "exam", "Trainer", "TBC", "Onsite", "consultant"], ["1–2pm", "Decision Meeting", "theory", "LPO", "Dr Lim Jia Ying (Jem)", "Zoom", "new"], ["3:30–6pm", "URAC Graduation Ceremony", "practical", "LPO", "Dr Lim Jia Ying (Jem)", "Onsite", "new"], ["6–7pm", "On the Job Briefing", "practical", "VPO", "Dr Nicole Ng I", "Onsite", "new"]]]], "dashboardCohort": "Cohort - Jan 2027"}];
+const PG_DEFAULT_PROGRAMS = [
+  { id: 'therapist', name: 'Therapist Training', cn: '医美学徒培训', icon: '💆', color: '#8f2e46', blurb: 'Training programme for new therapists.' },
+  { id: 'consultant', name: 'Consultant Training', cn: '医美顾问培训', icon: '💼', color: '#2f7a4d', blurb: 'Training programme for new consultants.' }
+];
+const PG_COLORS = ['#21354a', '#bd7722', '#4f9bd1', '#8a63d2', '#d1477a', '#3fa77e'];
+const PG_ICONS = ['🎓', '🌟', '📋', '🧭', '🏅', '🗂️'];
+const PG_LS_KEY = 'uracProgrammes';
+const PG_DOC_URL = "https://firestore.googleapis.com/v1/projects/" + FIREBASE_PROJECT_ID + "/databases/(default)/documents/config/roleAccess?key=" + FIREBASE_API_KEY;
+const PG_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const PG_MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const PG_DOW = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+
+function pgE(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function pgNorm(o) { return { programs: (o && o.programs) || [], batches: (o && o.batches) || [], hidden: (o && o.hidden) || [] }; }
+let PG_STORE = (function () { try { return pgNorm(JSON.parse(localStorage.getItem(PG_LS_KEY) || 'null')); } catch (e) { return pgNorm(null); } })();
+let PG_DRAFT = null;
+let PG_MSG = '';
+
+function pgSaveLocal() { try { localStorage.setItem(PG_LS_KEY, JSON.stringify(PG_STORE)); } catch (e) {} }
+function pgLoadRemote() {
+  return fetch(PG_DOC_URL).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !d.fields || !d.fields.programmes) return;
+    try { PG_STORE = pgNorm(JSON.parse(d.fields.programmes.stringValue)); pgSaveLocal(); } catch (e) {}
+  }).catch(() => {});
+}
+function pgSaveRemote() {
+  pgSaveLocal();
+  if (location.protocol === 'file:') return Promise.reject(new Error('preview'));
+  return fetch(PG_DOC_URL + '&updateMask.fieldPaths=programmes', {
+    method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: { programmes: { stringValue: JSON.stringify(PG_STORE) } } })
+  }).then(r => { if (!r.ok) throw new Error('save'); return true; });
+}
+
+// ---- date helpers ----
+function pgIso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function pgParse(iso) { const p = String(iso).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function pgAdd(iso, n) { const d = pgParse(iso); d.setDate(d.getDate() + n); return pgIso(d); }
+function pgDiff(a, b) { return Math.round((pgParse(b) - pgParse(a)) / 86400000); }
+function pgValidIso(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || '') && !isNaN(pgParse(s)); }
+function pgDow(iso) { return pgValidIso(iso) ? PG_DOW[pgParse(iso).getDay()] : ''; }
+function pgRange(b) {
+  const ds = (b.days || []).map(d => d[0]).filter(pgValidIso).sort();
+  if (!ds.length) return '';
+  const a = pgParse(ds[0]), z = pgParse(ds[ds.length - 1]);
+  return a.getDate() + (a.getMonth() === z.getMonth() ? '' : ' ' + PG_MON[a.getMonth()]) + ' – ' + z.getDate() + ' ' + PG_MON[z.getMonth()] + ' ' + z.getFullYear();
+}
+function pgSlug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || ('t' + Date.now()); }
+
+// ---- data access ----
+function pgPrograms() { return PG_DEFAULT_PROGRAMS.concat(PG_STORE.programs); }
+function pgProgram(id) { return pgPrograms().find(p => p.id === id); }
+function pgBatches() {
+  const map = new Map();
+  PG_BUILTIN_BATCHES.forEach(b => map.set(b.id, pgWithPresets(b)));
+  PG_STORE.batches.forEach(b => map.set(b.id, (b.id === 'jan-2027' && b.batchLabelConsultant === undefined) ? Object.assign({}, b, { batchLabel: b.batchLabel === undefined ? 'Batch 37' : b.batchLabel, batchLabelTherapist: b.batchLabelTherapist !== undefined ? b.batchLabelTherapist : (b.batchLabel === undefined ? 'Batch 37' : b.batchLabel), batchLabelConsultant: 'New Consultant' }) : b));
+  return Array.from(map.values()).filter(b => PG_STORE.hidden.indexOf(b.id) === -1)
+    .sort((a, b) => String(b.startDate || '').localeCompare(String(a.startDate || '')));
+}
+function pgFindBatch(id) { return pgBatches().find(b => b.id === id); }
+function pgBatchesFor(progId) { return pgBatches().filter(b => (b.programIds || []).indexOf(progId) !== -1); }
+function pgSessionsFor(b, progId) {
+  let n = 0;
+  (b.days || []).forEach(d => d[3].forEach(s => {
+    if (b.layout !== 'single' && (b.roles || []).length > 1) {
+      if (progId === 'therapist' && s[6] === 'consultant') return;
+      if (progId === 'consultant' && s[6] === 'urac') return;
+    }
+    n++;
+  }));
+  return n;
+}
+function pgAdmin() { return typeof isAdminUnlocked === 'function' && isAdminUnlocked(); }
+
+
+// ---- dashboard data: each batch drives the full dashboard (replaces the Google Sheet for that batch) ----
+let PG_TAB = null, PG_READY = false, PG_PENDING = null, PG_OPEN = null, PG_MROWS = [];
+function pgCohort(b) { return b.dashboardCohort || ('Cohort - ' + b.title); }
+function pgSlotNorm(t) {
+  t = String(t || '').trim().replace(/\s+/g, ''); if (!t) return '';
+  const p = t.split(/[–—-]/); if (p.length < 2) return t.replace(/:/g, '');
+  let a = p[0], z = p[1]; const zs = (/(am|pm)$/i.exec(z) || [''])[0].toLowerCase();
+  if (!/(am|pm)$/i.test(a) && zs) { const ah = parseInt(a, 10), zh = parseInt(z, 10); a += (zs === 'pm' && ah > zh && ah !== 12) ? 'am' : zs; }
+  return (a + '-' + z).replace(/:/g, '');
+}
+function pgRows(b, cohort) {
+  const days = (b.days || []).filter(d => pgValidIso(d[0])).slice().sort((x, y) => x[0].localeCompare(y[0]));
+  const both = b.layout !== 'single' && (b.roles || []).length > 1;
+  const mon = iso => pgAdd(iso, -((pgParse(iso).getDay() + 6) % 7));
+  const weeks = []; days.forEach(d => { const m = mon(d[0]); if (weeks.indexOf(m) === -1) weeks.push(m); });
+  const ORD = ['FIRST', 'SECOND', 'THIRD', 'FOURTH', 'FIFTH', 'SIXTH'], WD = { SUN: 'Sun', MON: 'Mon', TUE: 'Tues', WED: 'Wed', THU: 'Thurs', FRI: 'Fri', SAT: 'Sat' };
+  const wlabel = m => {
+    const v = []; days.forEach(d => { if (mon(d[0]) === m) d[3].forEach(s => { if (/zoom/i.test(s[5])) v.push('z'); else if (/onsite/i.test(s[5])) v.push('o'); }); });
+    const kind = v.length && v.every(x => x === 'z') ? ' (ZOOM TRAINING)' : v.length && v.every(x => x === 'o') ? ' (ONSITE TRAINING)' : '';
+    return (ORD[weeks.indexOf(m)] || ('WEEK ' + (weeks.indexOf(m) + 1))) + ' WEEK' + kind;
+  };
+  const rows = [];
+  days.forEach((d, n) => {
+    const iso = d[0], dt = pgParse(iso);
+    const base = { cohort: cohort, week: wlabel(mon(iso)), day_label: 'DAY ' + (n + 1), date: String(dt.getDate()).padStart(2, '0') + '.' + String(dt.getMonth() + 1).padStart(2, '0') + '.' + dt.getFullYear(), weekday: WD[pgDow(iso)] || '', date_iso: iso, continuation: '' };
+    d[3].forEach(s => {
+      const title = String(s[3] || '').trim(), names = String(s[4] || '').trim();
+      const tr = names ? (title && title.indexOf('/') === -1 ? title + ' ' + names : names) : '';
+      rows.push(Object.assign({}, base, { time_slot: pgSlotNorm(s[0]), activity: String(s[1] || '') + (s[7] ? '\n' + s[7] : ''), trainers: tr, venue: /onsite/i.test(s[5]) ? 'ONSITE' : '', track: both ? (s[6] === 'urac' ? 'Therapist' : s[6] === 'consultant' ? 'Consultant' : '') : '' }));
+    });
+  });
+  return rows;
+}
+function pgInject() {
+  if (typeof CALENDAR !== 'object' || !CALENDAR) return;
+  PG_BUILTIN_BATCHES.forEach(b => { if (PG_STORE.hidden.indexOf(b.id) !== -1) delete CALENDAR[pgCohort(b)]; });
+  pgBatches().forEach(b => { CALENDAR[pgCohort(b)] = pgRows(b, pgCohort(b)); });
+}
+function pgLabelFor(b, track) {
+  const th = b.batchLabelTherapist !== undefined ? b.batchLabelTherapist : (b.batchLabel || ''), co = b.batchLabelConsultant !== undefined ? b.batchLabelConsultant : (b.batchLabel || '');
+  if (track === 'therapist') return th; if (track === 'consultant') return co;
+  return b.batchLabel || th || co || '';
+}
+function pgMonitorFor(b, track) {
+  const th = b.classMonitorTherapist || '', co = b.classMonitorConsultant || '', one = b.classMonitor || '';
+  if (track === 'therapist') return th || one;
+  if (track === 'consultant') return co || one;
+  const parts = []; if (th) parts.push(th + ' (Therapist)'); if (co) parts.push(co + ' (Consultant)');
+  return parts.length ? parts.join(' · ') : one;
+}
+function pgInjectTrainees(b, track) {
+  MENTORS = MENTORS.filter(m => PG_MROWS.indexOf(m) === -1); PG_MROWS = [];
+  CURRENT_BATCH_LABEL = b ? pgLabelFor(b, track) : CURRENT_BATCH_LABEL_ORIG;
+  if (!b) return;
+  (b.trainees || []).forEach(t => { if ((t.name || '').trim() && t.photo) TRAINEE_PHOTOS[t.name.trim().toLowerCase()] = t.photo; });
+  const list = (b.trainees || []).filter(t => (t.name || '').trim() && (track === 'all' || !t.track || t.track === track || b.layout === 'single'));
+  if (!list.length) return;
+  let max = 0; MENTORS.forEach(m => { if (typeof m.__blockIndex === 'number' && m.__blockIndex > max) max = m.__blockIndex; });
+  list.forEach((t, i) => { const o = { No: String(i + 1), Trainees: t.name, Outlet: t.outlet || '', Position: '', 'Class Monitor': i === 0 ? pgMonitorFor(b, track) : '', '班主任': i === 0 ? (b.headTeacher || '') : '', Cohort: pgCohort(b), __blockIndex: max + 1 }; PG_MROWS.push(o); MENTORS.push(o); });
+}
+function pgWhenReady(fn) { if (PG_READY) fn(); else { PG_PENDING = fn; pgGo('#legacy'); } }
+function pgAfterInit() { PG_READY = true; pgInject(); if (PG_PENDING) { const f = PG_PENDING; PG_PENDING = null; f(); } }
+function pgShowDash() {
+  try { populateRosterCohortSelect(); renderMentors(); } catch (e) {}
+  if (PG_TAB) { const t = PG_TAB; PG_TAB = null; setTimeout(function () { try { activatePanel(t); } catch (e) {} }, 60); }
+  if (location.hash === '#legacy') pgRoute(); else location.hash = '#legacy';
+}
+function pgOpenBatch(b, progId) {
+  pgWhenReady(function () {
+    const both = b.layout !== 'single' && (b.roles || []).length > 1;
+    const track = both && (progId === 'therapist' || progId === 'consultant') ? progId : 'all';
+    TRACK_FILTER = track; try { localStorage.setItem('uracTrack', track); } catch (e) {}
+    PG_OPEN = b.id; pgInject(); pgInjectTrainees(b, track); pgUseExams(b); pgUseArr(b); pgUseRank(b);
+    useCohort(pgCohort(b)); pgShowDash();
+  });
+}
+function pgOpenLegacy(name) {
+  pgWhenReady(function () {
+    TRACK_FILTER = 'all'; PG_OPEN = null; pgInjectTrainees(null); pgUseExams(null); pgUseArr(null); pgUseRank(null); MENTORS = MENTORS.filter(m => PG_MROWS.indexOf(m) === -1); PG_MROWS = [];
+    useCohort(name); pgShowDash();
+  });
+}
+let PG_EXAMS_ORIG = null;
+function pgExamRows(b) {
+  return (b.exams || []).filter(e => (e.title || '').trim() || (e.lines || '').trim()).map(e => ({ source_sheet: 'Exam Timetable', section: (e.title || '').trim(), date_header: (e.date || '').trim(), detail: String(e.lines || '').split('\n').map(x => x.trim()).filter(Boolean).join(' | ') }));
+}
+function pgUseExams(b) {
+  if (PG_EXAMS_ORIG === null) PG_EXAMS_ORIG = EXAMS;
+  EXAMS = b ? pgExamRows(b) : PG_EXAMS_ORIG;
+  try { renderExams(); } catch (e) {}
+}
+let PG_ARR_ORIG = null, PG_RANK_ORIG = null;
+const PG_PRESET_BASE = '2027-01-05';
+function pgShiftText(str, n) {
+  return String(str || '').replace(/(\d{1,2})\/(\d{1,2})\/(\d{4})(\s*\((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\))?/g, function (m, d, mo, y, wd) {
+    const iso = pgAdd(y + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0'), n), dt = pgParse(iso);
+    const dow = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getDay()];
+    return dt.getDate() + '/' + (dt.getMonth() + 1) + '/' + dt.getFullYear() + (wd ? ' (' + dow + ')' : '');
+  });
+}
+function pgBlankCells(n) { return Array.from({ length: n }, () => ({ n: '', s: '' })); }
+function pgPresetExams(n) {
+  return [
+    { title: '', date: 'Week 1 (8/1/2027)', lines: 'UR Must Know / ALL\nUR Theory / Q1-18 , Q28\nZoom' },
+    { title: '', date: 'Week 3 (20/1/2027)', lines: 'Treatment : - Facewash + Makeup Removal - Oxyinfusion - Skin Renewal Whitening (SRW) / ALL\nOn Site (BM)' },
+    { title: '', date: 'Week 3 (21/1/2027)', lines: 'Customer flow\nOn Site (BM)' }
+  ].map(e => ({ title: e.title, date: pgShiftText(e.date, n), lines: e.lines }));
+}
+function pgPresetArr(n) {
+  const c = k => pgBlankCells(k);
+  const a = (arr) => ({ kind: 'assessor', slot: 'Assessor', cells: arr.map(x => ({ n: x, s: '' })).concat(pgBlankCells(2)) });
+  return [
+    { date: pgShiftText('20/1/2027 (Wed)', n), title: 'Treatment Room allocation', cols: 'Room 1, Room 2, Waiting Room, Downstairs Tagging', rows: [
+      a(['AM Nicole', 'Enna']), { kind: 'slot', slot: '1050am-11am', cells: c(4) }, { kind: 'slot', slot: '11am-12:30pm', cells: c(4) },
+      { kind: 'lunch', slot: '12:30pm-1:30pm', label: 'Lunch', cells: [] },
+      a(['AM Nicole', 'Phei Chia']), { kind: 'slot', slot: '1:40pm-3:10pm', cells: c(4) }] },
+    { date: pgShiftText('21/1/2027 (Thu)', n), title: 'Treatment Room allocation', cols: 'Scene 1, Scene 2, Scene 3, Waiting Room, Downstairs Tagging', rows: [
+      { kind: 'assessor', slot: 'Assessor', cells: [{ n: 'Enna', s: '' }, { n: 'AM Nicole', s: '' }, { n: 'Phei Chia', s: '' }, { n: '', s: '' }, { n: '', s: '' }] },
+      { kind: 'slot', slot: '1050am-11am', cells: c(5) }, { kind: 'slot', slot: '11am-11:45am', cells: c(5) },
+      { kind: 'rest', slot: '11:45am-11:55am', label: 'Rest', cells: [] }, { kind: 'slot', slot: '11:55am-12:40pm', cells: c(5) }] }
+  ];
+}
+function pgWithPresets(b) { return (b.id === 'jan-2027' && !b.exams) ? Object.assign({}, b, { batchLabel: 'Batch 37', batchLabelTherapist: 'Batch 37', batchLabelConsultant: 'New Consultant', classMonitor: '', headTeacher: '', exams: pgPresetExams(0), arrangement: pgPresetArr(0) }) : b; }
+function pgCols(day) { return String(day.cols || '').split(',').map(x => x.trim()).filter(Boolean); }
+function pgArrRows(b) {
+  const out = [];
+  (b.arrangement || []).forEach(day => {
+    if (!(day.date || '').trim()) return;
+    const cols = pgCols(day), base = { date_header: day.date.trim(), title: (day.title || '').trim() };
+    (day.rows || []).forEach(r => {
+      if (r.kind === 'assessor') cols.forEach((c, i) => { const cell = (r.cells || [])[i] || {}; if ((cell.n || '').trim() || (cell.s || '').trim()) out.push(Object.assign({}, base, { time_slot: 'Assessor', col_type: 'assessor', col_label: c, name: (cell.n || '').trim(), subject: (cell.s || '').trim() })); });
+      else if (r.kind === 'rest' || r.kind === 'lunch') { if ((r.slot || '').trim()) out.push(Object.assign({}, base, { time_slot: r.slot.trim(), col_type: r.kind, col_label: '', name: (r.label || '').trim(), subject: '' })); }
+      else if ((r.slot || '').trim()) cols.forEach((c, i) => { const cell = (r.cells || [])[i] || {}; out.push(Object.assign({}, base, { time_slot: r.slot.trim(), col_type: 'room', col_label: c, name: (cell.n || '').trim(), subject: (cell.s || '').trim() })); });
+    });
+  });
+  return out;
+}
+function pgUseArr(b) {
+  if (PG_ARR_ORIG === null) PG_ARR_ORIG = ARRANGEMENT;
+  ARRANGEMENT = b ? pgArrRows(b) : PG_ARR_ORIG;
+  try { renderArrangement(); } catch (e) {}
+}
+function pgUseRank(b) {
+  if (PG_RANK_ORIG === null) PG_RANK_ORIG = RANKING;
+  if (b) { const rows = (b.ranking || []).filter(x => (x.name || '').trim()).map(x => ({ name: x.name.trim(), mark: parseFloat(x.mark) || 0 })).sort((p, q) => q.mark - p.mark); RANKING = rows.length ? [rows] : []; }
+  else RANKING = PG_RANK_ORIG;
+  try { renderRanking(); } catch (e) {}
+}
+function pgSpan(rows) { const ds = (rows || []).map(dateIsoFromCalRow).filter(Boolean).sort(); return { start: ds[0] || '', end: ds[ds.length - 1] || '' }; }
+function pgPickCurrent(c) {
+  const today = pgIso(new Date());
+  const live = c.filter(x => x.start && x.start <= today && x.end >= today).sort((a, b) => b.start.localeCompare(a.start))[0];
+  const soon = c.filter(x => x.start > today && pgDiff(today, x.start) <= 21).sort((a, b) => a.start.localeCompare(b.start))[0];
+  // A batch that starts within 3 weeks takes over once the running one is almost finished.
+  if (live && !(soon && pgDiff(today, live.end) <= 10)) return live;
+  if (soon) return soon;
+  if (live) return live;
+  return c.filter(x => x.start && x.start <= today).sort((a, b) => b.start.localeCompare(a.start))[0] || c.sort((a, b) => a.start.localeCompare(b.start))[0];
+}
+function pgOpenCurrent(progId) {
+  pgWhenReady(function () {
+    const cands = pgBatchesFor(progId).map(b => Object.assign(pgSpan(pgRows(b, '')), { b: b }));
+    if (progId === 'therapist') {
+      const mine = pgBatches().map(pgCohort);
+      Object.keys(CALENDAR).filter(n => mine.indexOf(n) === -1 && !/sep 2025/i.test(n)).forEach(n => cands.push(Object.assign(pgSpan(CALENDAR[n]), { name: n })));
+    }
+    const pick = cands.length ? pgPickCurrent(cands) : null;
+    if (!pick) { PG_MSG = 'No training is scheduled yet for this programme.'; pgGo('#home'); return; }
+    if (pick.b) pgOpenBatch(pick.b, progId); else pgOpenLegacy(pick.name);
+  });
+}
+
+// ---- routing ----
+function pgGo(h) { if (location.hash === h) pgRoute(); else location.hash = h; }
+function pgRoute() {
+  const root = document.getElementById('progRoot'); if (!root) return;
+  let h = location.hash.replace(/^#/, '');
+  if (!h && typeof currentRole === 'function' && currentRole() === 'subject') h = 'legacy';
+  const parts = h.split('/');
+  const legacy = document.getElementById('legacyApp'), app = document.getElementById('progApp');
+  if (parts[0] === 'legacy') { legacy.style.display = ''; app.style.display = 'none'; window.scrollTo(0, 0); if (typeof pgSyncTrack === 'function') pgSyncTrack(); return; }
+  legacy.style.display = 'none'; app.style.display = '';
+  let html = '';
+  if (parts[0] === 'p' && pgProgram(parts[1]) && pgAdmin()) html = pgViewProgram(parts[1]);
+  else if (parts[0] === 'b' && pgFindBatch(parts[1])) { pgOpenBatch(pgFindBatch(parts[1]), parts[2]); return; }
+  else if (parts[0] === 'new' && pgAdmin()) html = pgViewNew(parts[1]);
+  else if (parts[0] === 'edit' && pgAdmin() && PG_DRAFT && PG_DRAFT.id === parts[1]) { if (parts[2]) PG_SEC = parts[2]; html = pgViewEditor(); }
+  else if (parts[0] === 'edit' && pgAdmin() && pgFindBatch(parts[1])) { PG_DRAFT = JSON.parse(JSON.stringify(pgFindBatch(parts[1]))); PG_DRAFT.isNew = false; PG_SEC = parts[2] || 'classes'; html = pgViewEditor(); }
+  else html = pgViewHome();
+  root.innerHTML = html;
+  window.scrollTo(0, 0);
+}
+
+// ---- views ----
+function pgCrumb(items) {
+  return '<div class="pg-crumb">' + items.map(i => i.h ? '<button data-go="' + pgE(i.h) + '">' + pgE(i.t) + '</button>' : '<b>' + pgE(i.t) + '</b>').join(' <span>›</span> ') + '</div>';
+}
+function pgViewHome() {
+  const admin = pgAdmin();
+  const cards = pgPrograms().map(p => {
+    const attr = admin ? 'data-go="p/' + pgE(p.id) + '"' : 'data-act="open-prog" data-id="' + pgE(p.id) + '"';
+    return '<button class="pg-card" style="--pg-color:' + pgE(p.color) + '" ' + attr + '><div class="pg-ico">' + pgE(p.icon) + '</div><h3>' + pgE(p.name) + '</h3>' +
+      (p.cn ? '<div class="cn">' + pgE(p.cn) + '</div>' : '') + '<p>' + pgE(p.blurb || '') + '</p></button>';
+  }).join('');
+  return '<div class="pg-hero"><div class="pg-eyebrow">UR ACADEMY</div><h2>New Staff Training <span class="cn" style="color:var(--gold-dark)">新员工培训</span></h2>' +
+    '<p>Choose your training to open the dashboard.</p></div>' +
+    '<div class="pg-grid">' + cards + (admin ? '<button class="pg-card add" data-act="add-program"><span class="plus">＋</span>Add a training type<br><small style="font-weight:500">e.g. Manager Training</small></button>' : '') + '</div>' +
+    (admin ? '<div class="pg-panel" style="margin-top:18px"><h3>Admin: training templates</h3><p class="hint">Create a new month from the template, or tap a training card above to open / edit / copy its batches.</p><div class="pg-actions"><button class="pg-btn primary" data-go="new">＋ New training batch (template)</button></div></div>' : '') +
+    (PG_MSG ? '<p class="pg-msg ok">' + pgE(PG_MSG) + '</p>' : '');
+}
+function pgViewProgram(id) {
+  const p = pgProgram(id), admin = pgAdmin(), bs = pgBatchesFor(id);
+  const rows = bs.map(b => {
+    const days = (b.days || []).length, sess = pgSessionsFor(b, id);
+    const roles = b.layout === 'single' ? '' : (b.roles || []).map(r => '<span class="pg-tag">' + (r === 'therapist' ? 'THERAPIST' : 'CONSULTANT') + '</span>').join('');
+    return '<div class="pg-batch" style="--pg-color:' + pgE(p.color) + '"><div><h3>' + pgE(b.title) + '</h3><div class="sub">' + roles + pgE(pgRange(b)) + ' · ' + days + ' days · ' + sess + ' sessions</div></div><div class="acts">' +
+      '<button class="pg-btn primary small" data-act="open-batch" data-id="' + pgE(b.id) + '" data-prog="' + pgE(id) + '">Open dashboard</button>' +
+      (admin ? '<button class="pg-btn small" data-go="edit/' + pgE(b.id) + '">Edit</button><button class="pg-btn small" data-go="new/' + pgE(b.id) + '">Use as template</button><button class="pg-btn small danger" data-act="del-batch" data-id="' + pgE(b.id) + '">Delete</button>' : '') + '</div></div>';
+  }).join('');
+  const legacy = id === 'therapist' ? '<div class="pg-batch" style="--pg-color:' + pgE(p.color) + '"><div><h3>Earlier batches · Oct &amp; Dec 2026</h3><div class="sub">Full dashboard: schedule, exams, ranking, attendance, trainers &amp; feedback</div></div><div class="acts"><button class="pg-btn small" data-act="open-prog" data-id="therapist">Open dashboard</button></div></div>' : '';
+  const custom = PG_STORE.programs.some(x => x.id === id);
+  return pgCrumb([{ t: 'All trainings', h: 'home' }, { t: p.name }]) +
+    '<div class="pg-hero" style="padding-top:6px"><div class="pg-eyebrow">' + pgE((p.cn || 'TRAINING').toUpperCase()) + '</div><h2>' + pgE(p.name) + '</h2><p>' + pgE(p.blurb || '') + '</p></div>' +
+    rows + (!rows && !legacy ? '<div class="pg-empty">' + (admin ? 'No batches yet — create the first one below.' : 'No batches yet.') + '</div>' : '') + legacy +
+    (admin ? '<div class="pg-actions"><button class="pg-btn primary" data-go="new">＋ New batch</button>' + (custom && !bs.length ? '<button class="pg-btn danger" data-act="del-program" data-id="' + pgE(id) + '">Remove this training type</button>' : '') + '</div>' : '');
+}
+// ---- builder: step 1 ----
+function pgFirstMonday(ym) {
+  const p = ym.split('-'); const d = new Date(+p[0], +p[1] - 1, 1);
+  while (d.getDay() !== 1) d.setDate(d.getDate() + 1);
+  return pgIso(d);
+}
+function pgViewNew(fromId) {
+  const now = new Date(); const nm = now.getMonth() + 2;
+  const ym = (nm > 12 ? now.getFullYear() + 1 : now.getFullYear()) + '-' + String(nm > 12 ? 1 : nm).padStart(2, '0');
+  const from = fromId || (pgBatches()[0] || {}).id || '';
+  const tplOpts = '<option value="">Blank — empty days</option>' + pgBatches().map(b => '<option value="' + pgE(b.id) + '"' + (b.id === from ? ' selected' : '') + '>Copy of ' + pgE(b.title) + '</option>').join('');
+  const customs = PG_STORE.programs.map(p => '<label><input type="radio" name="pgAud" value="c:' + pgE(p.id) + '"> ' + pgE(p.name) + '</label>').join('');
+  return pgCrumb([{ t: 'All trainings', h: 'home' }, { t: 'New training batch' }]) +
+    '<div class="pg-hero" style="padding-top:6px"><div class="pg-eyebrow">TEMPLATE</div><h2>New training batch</h2><p>Pick the month and who it is for. The template creates the dates and (if you choose a previous batch) the classes and trainers, so you only need to adjust what changed.</p></div>' +
+    '<div class="pg-panel"><div class="pg-form">' +
+    '<label>Month<input type="month" id="pgNewMonth" value="' + ym + '"></label>' +
+    '<label>First training day<input type="date" id="pgNewStart" value="' + pgFirstMonday(ym) + '"></label>' +
+    '<label class="wide">Who is it for?<div class="pg-radios"><label><input type="radio" name="pgAud" value="both" checked> Therapists &amp; consultants</label><label><input type="radio" name="pgAud" value="therapist"> Therapist only</label><label><input type="radio" name="pgAud" value="consultant"> Consultant only</label>' + customs + '<label><input type="radio" name="pgAud" value="new"> A new role: <input type="text" id="pgNewRole" placeholder="e.g. Manager Training" style="width:190px"></label></div></label>' +
+    '<label class="wide">Template<select id="pgNewTpl">' + tplOpts + '</select></label></div>' +
+    '<div class="pg-actions"><button class="pg-btn primary" data-act="create-draft">Create &amp; edit</button><button class="pg-btn" data-go="home">Cancel</button></div></div>';
+}
+function pgCreateDraft() {
+  const ym = document.getElementById('pgNewMonth').value, start = document.getElementById('pgNewStart').value;
+  if (!ym || !pgValidIso(start)) { alert('Please choose the month and the first training day.'); return; }
+  const aud = (document.querySelector('input[name="pgAud"]:checked') || {}).value || 'both';
+  let roles = ['therapist', 'consultant'], programIds = ['therapist', 'consultant'], layout = 'lanes', newProgram = null;
+  if (aud === 'therapist') { roles = ['therapist']; programIds = ['therapist']; }
+  else if (aud === 'consultant') { roles = ['consultant']; programIds = ['consultant']; }
+  else if (aud === 'new' || aud.indexOf('c:') === 0) {
+    layout = 'single'; roles = [];
+    if (aud === 'new') {
+      const name = (document.getElementById('pgNewRole').value || '').trim();
+      if (!name) { alert('Please type the name of the new role / training.'); return; }
+      let id = pgSlug(name); if (pgProgram(id)) id += '-' + Date.now().toString(36);
+      const k = PG_STORE.programs.length;
+      newProgram = { id: id, name: name, icon: PG_ICONS[k % PG_ICONS.length], color: PG_COLORS[k % PG_COLORS.length], blurb: 'Training programme for ' + name.replace(/ training$/i, '') + '.' };
+      programIds = [id];
+    } else programIds = [aud.slice(2)];
+  }
+  const p = ym.split('-'); const title = PG_MONTHS[+p[1] - 1] + ' ' + p[0];
+  const draft = { id: 'b' + Date.now().toString(36), isNew: true, title: title, month: ym, startDate: start, programIds: programIds, roles: roles, layout: layout, meta: { holidayTitle: '', holidayNote: '', footer: 'New Staff Training · ' + title }, trainees: [], batchLabel: '', batchLabelTherapist: '', batchLabelConsultant: '', classMonitor: '', classMonitorTherapist: '', classMonitorConsultant: '', headTeacher: '', exams: [], arrangement: [], ranking: [], days: [], newProgram: newProgram };
+  const tplId = document.getElementById('pgNewTpl').value, tpl = tplId ? pgFindBatch(tplId) : null;
+  if (tpl) {
+    const shift = pgDiff(tpl.startDate || (tpl.days[0] || [])[0], start);
+    if (tpl.batchLabel) draft.batchLabel = String(tpl.batchLabel).replace(/\d+/, m => String(+m + 1));
+    if (tpl.batchLabelTherapist) draft.batchLabelTherapist = String(tpl.batchLabelTherapist).replace(/\d+/, m => String(+m + 1));
+    if (tpl.batchLabelConsultant) draft.batchLabelConsultant = tpl.batchLabelConsultant;
+    draft.exams = (tpl.exams || []).map(e => ({ title: e.title, date: pgShiftText(e.date, shift), lines: e.lines }));
+    draft.arrangement = (tpl.arrangement || []).map(d => ({ date: pgShiftText(d.date, shift), title: d.title, cols: d.cols, rows: (d.rows || []).map(r => ({ kind: r.kind, slot: r.slot, label: r.label, cells: (r.cells || []).map(x => r.kind === 'assessor' ? { n: x.n, s: x.s } : { n: '', s: '' }) })) }));
+    draft.days = tpl.days.map(d => {
+      const iso = pgAdd(d[0], shift);
+      const sess = d[3].filter(s => !(roles.length === 1 && ((roles[0] === 'therapist' && s[6] === 'consultant') || (roles[0] === 'consultant' && s[6] === 'urac')))).map(s => { const c = s.slice(); if (layout === 'single') c[6] = 'new'; return c; });
+      return [iso, pgDow(iso), String(pgParse(iso).getDate()), sess];
+    });
+  } else {
+    const sh0 = pgDiff(PG_PRESET_BASE, start); draft.exams = pgPresetExams(sh0); draft.arrangement = pgPresetArr(sh0);
+    let cur = start, n = 0;
+    while (n < 15) { if (pgParse(cur).getDay() !== 0) { draft.days.push([cur, pgDow(cur), String(pgParse(cur).getDate()), []]); n++; } cur = pgAdd(cur, 1); }
+  }
+  PG_DRAFT = draft; PG_MSG = ''; PG_SEC = 'classes';
+  pgGo('#edit/' + draft.id);
+}
+
+// ---- builder: editor ----
+function pgOpt(arr, v) { return arr.map(x => '<option value="' + x[0] + '"' + (x[0] === v ? ' selected' : '') + '>' + x[1] + '</option>').join(''); }
+let PG_SEC = 'classes';
+const PG_SECS = [['classes', 'Schedule'], ['exams', 'Exam timetable'], ['arrangement', 'Room arrangement'], ['ranking', 'Ranking'], ['trainees', 'Dashboard & trainees'], ['details', 'Batch details']];
+function pgViewEditor() {
+  let html = pgViewEditorRaw();
+  html = html.replace('<div class="pg-panel"><h3>Batch details', '<div class="pg-panel" id="pg-sec-details"><h3>Batch details');
+  PG_SECS.forEach(x => { if (x[0] !== PG_SEC) html = html.replace('id="pg-sec-' + x[0] + '"', 'id="pg-sec-' + x[0] + '" style="display:none"'); });
+  const bar = '<div class="pg-sectabs"><span>Edit:</span>' + PG_SECS.map(x => '<button type="button" class="' + (x[0] === PG_SEC ? 'on' : '') + '" data-act="sec" data-sec="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
+  return html.replace('<div class="pg-panel"', bar + '<div class="pg-panel"');
+}
+function pgViewEditorRaw() {
+  const d = PG_DRAFT, both = d.layout !== 'single' && (d.roles || []).length > 1;
+  const dayHtml = d.days.map((day, i) => {
+    const sess = day[3].map((s, j) => {
+      const types = pgOpt([['theory', 'Theory'], ['practical', 'Practical'], ['exam', 'Assessment']], s[2]);
+      const tr = both ? '<select data-s="' + i + ',' + j + ',6">' + pgOpt([['new', 'Shared'], ['urac', 'Therapist only'], ['consultant', 'Consultant only']], s[6]) + '</select>' : '<span></span>';
+      return '<div class="pg-sess"><input data-s="' + i + ',' + j + ',0" value="' + pgE(s[0]) + '" placeholder="11am–1pm"><input data-s="' + i + ',' + j + ',1" value="' + pgE(s[1]) + '" placeholder="Class name"><select data-s="' + i + ',' + j + ',2">' + types + '</select><input data-s="' + i + ',' + j + ',3" value="' + pgE(s[3]) + '" placeholder="e.g. AM"><input data-s="' + i + ',' + j + ',4" value="' + pgE(s[4]) + '" placeholder="Trainer(s)"><input data-s="' + i + ',' + j + ',5" value="' + pgE(s[5]) + '" placeholder="Zoom / Onsite">' + tr + '<input data-s="' + i + ',' + j + ',7" value="' + pgE(s[7] || '') + '" placeholder="Note (optional)"><button class="x" title="Remove session" data-act="rm-sess" data-i="' + i + '" data-j="' + j + '">✕</button></div>';
+    }).join('');
+    const hdr = '<div class="pg-sess hdr"><span>TIME</span><span>CLASS</span><span>TYPE</span><span>TRAINER TITLE</span><span>TRAINER(S)</span><span>VENUE</span><span>' + (both ? 'WHO ATTENDS' : '') + '</span><span>NOTE</span><span></span></div>';
+    return '<div class="pg-day"><div class="pg-dayhead"><input type="date" data-day="' + i + '" value="' + pgE(day[0]) + '"><span class="dow" id="pgDow' + i + '">' + pgDow(day[0]) + '</span><span class="sp"></span><button class="pg-btn small" data-act="add-sess" data-i="' + i + '">＋ Session</button><button class="pg-btn small danger" data-act="rm-day" data-i="' + i + '">Remove day</button></div>' + (day[3].length ? hdr + sess : '<div style="padding:10px 14px;color:var(--muted);font-size:.85rem">No sessions yet.</div>') + '</div>';
+  }).join('');
+  const monOpts = (cur, track) => '<option value="">—</option>' + (d.trainees || []).filter(t => (t.name || '').trim() && (!track || !t.track || t.track === track)).map(t => '<option' + (t.name === cur ? ' selected' : '') + '>' + pgE(t.name) + '</option>').join('') + ((cur && !(d.trainees || []).some(t => t.name === cur)) ? '<option selected>' + pgE(cur) + '</option>' : '');
+  const monHtml = both ? '<label>Class Monitor — Therapist<select data-b="classMonitorTherapist">' + monOpts(d.classMonitorTherapist, 'therapist') + '</select></label><label>Class Monitor — Consultant<select data-b="classMonitorConsultant">' + monOpts(d.classMonitorConsultant, 'consultant') + '</select></label>' : '<label>Class Monitor<select data-b="classMonitor">' + monOpts(d.classMonitor, '') + '</select></label>';
+  const trHtml = '<div class="pg-form" style="margin-bottom:12px">' + (both ? '<label>Dashboard greeting — Therapist<input data-b="batchLabelTherapist" value="' + pgE(d.batchLabelTherapist !== undefined ? d.batchLabelTherapist : (d.batchLabel || '')) + '" placeholder="e.g. Batch 37"></label><label>Dashboard greeting — Consultant<input data-b="batchLabelConsultant" value="' + pgE(d.batchLabelConsultant !== undefined ? d.batchLabelConsultant : (d.batchLabel || '')) + '" placeholder="e.g. New Consultant"></label>' : '<label>Dashboard greeting<input data-b="batchLabel" value="' + pgE(d.batchLabel || '') + '" placeholder="e.g. Batch 37"></label>') + '' + monHtml + '<label>班主任 (head teacher)<input data-b="headTeacher" value="' + pgE(d.headTeacher || '') + '" placeholder="e.g. AM Nicole"></label></div>' +
+    (d.trainees || []).map((t, i) => '<div class="pg-tr pg-trp"><span class="pg-ph">' + (t.photo ? '<img src="' + pgE(t.photo) + '" alt="">' : '👤') + '</span><input data-t="' + i + ',name" value="' + pgE(t.name) + '" placeholder="Trainee name"><input data-t="' + i + ',outlet" value="' + pgE(t.outlet || '') + '" placeholder="Outlet"><select data-t="' + i + ',track"' + (both ? '' : ' style="visibility:hidden"') + '>' + pgOpt([['therapist', 'Therapist'], ['consultant', 'Consultant']], t.track) + '</select><label class="pg-btn small pg-up">📷 ' + (t.photo ? 'Change' : 'Photo') + '<input type="file" accept="image/*" data-photo="' + i + '" hidden></label><button class="x" data-act="rm-tr" data-i="' + i + '">✕</button></div>').join('');
+  const arrHtml = (d.arrangement || []).map((day, di) => {
+    const cols = pgCols(day), grid = 'grid-template-columns:110px repeat(' + Math.max(cols.length, 1) + ',minmax(90px,1fr)) 28px';
+    const rows = (day.rows || []).map((r, ri) => {
+      let cells = '';
+      if (r.kind === 'rest' || r.kind === 'lunch') cells = '<input style="grid-column:2/' + (cols.length + 2) + '" data-ar="' + di + ',' + ri + ',label" value="' + pgE(r.label) + '" placeholder="' + (r.kind === 'lunch' ? 'Lunch' : 'Rest') + '">';
+      else cells = cols.map((c, ci) => { const cell = (r.cells || [])[ci] || {}; return r.kind === 'assessor' ? '<span><input data-ac="' + di + ',' + ri + ',' + ci + ',n" value="' + pgE(cell.n) + '" placeholder="Assessor"><input data-ac="' + di + ',' + ri + ',' + ci + ',s" value="' + pgE(cell.s) + '" placeholder="Subject"></span>' : '<span><input data-ac="' + di + ',' + ri + ',' + ci + ',n" value="' + pgE(cell.n) + '" placeholder="Trainee"><input data-ac="' + di + ',' + ri + ',' + ci + ',s" value="' + pgE(cell.s) + '" placeholder="Model / subject (optional)"></span>'; }).join('');
+      return '<div class="pg-arow pg-k-' + r.kind + '" style="' + grid + '"><input data-ar="' + di + ',' + ri + ',slot" value="' + pgE(r.slot) + '" placeholder="' + (r.kind === 'assessor' ? 'Assessor' : '11am-12pm') + '"' + (r.kind === 'assessor' ? ' readonly' : '') + '>' + cells + '<button class="x" data-act="rm-arow" data-i="' + di + '" data-j="' + ri + '">✕</button></div>';
+    }).join('');
+    const head = '<div class="pg-arow hdr" style="' + grid + '"><span></span>' + cols.map(c => '<span>' + pgE(c) + '</span>').join('') + '<span></span></div>';
+    return '<div class="pg-day"><div class="pg-dayhead"><input data-ad="' + di + ',date" value="' + pgE(day.date) + '" placeholder="Date, e.g. 15/1/2027 (Fri)"><input data-ad="' + di + ',title" value="' + pgE(day.title) + '" placeholder="Title (optional), e.g. Week 1 Assessment"><span class="sp"></span><button class="pg-btn small danger" data-act="rm-aday" data-i="' + di + '">Remove day</button></div>' +
+      '<div style="padding:8px 14px"><label style="font-size:.8rem;color:var(--muted)">Columns (rooms), separated by commas<input data-ad="' + di + ',cols" value="' + pgE(day.cols) + '" placeholder="Room 1, Room 2, Room 3" style="width:100%"></label></div>' +
+      '<div style="padding:0 14px 8px">' + head + rows + '<div class="pg-actions"><button class="pg-btn small" data-act="add-arow" data-i="' + di + '" data-kind="assessor">＋ Assessor row</button><button class="pg-btn small" data-act="add-arow" data-i="' + di + '" data-kind="slot">＋ Time slot</button><button class="pg-btn small" data-act="add-arow" data-i="' + di + '" data-kind="rest">＋ Rest</button><button class="pg-btn small" data-act="add-arow" data-i="' + di + '" data-kind="lunch">＋ Lunch</button></div></div></div>';
+  }).join('') || '<div style="padding:6px 0;color:var(--muted);font-size:.85rem">No days yet.</div>';
+  const rkHtml = (d.ranking || []).map((x, i) => '<div class="pg-tr"><input data-rk="' + i + ',name" value="' + pgE(x.name) + '" placeholder="Trainee name"><input data-rk="' + i + ',mark" value="' + pgE(x.mark) + '" placeholder="Points" inputmode="decimal"><span></span><button class="x" data-act="rm-rank" data-i="' + i + '">✕</button></div>').join('') || '<div style="padding:6px 0;color:var(--muted);font-size:.85rem">No scores yet.</div>';
+  const exHtml = (d.exams || []).map((e, i) => '<div class="pg-exam"><div class="pg-examhead"><input data-e="' + i + ',title" value="' + pgE(e.title) + '" placeholder="Exam name, e.g. Week 1 Assessment"><input data-e="' + i + ',date" value="' + pgE(e.date) + '" placeholder="Date, e.g. 15/1/2027 (Fri)"><button class="x" data-act="rm-exam" data-i="' + i + '">✕</button></div><textarea data-e="' + i + ',lines" rows="4" placeholder="11am-12pm / Trainee / Assessor / UR Must Know (ALL) / Zoom">' + pgE(e.lines) + '</textarea></div>').join('') || '<div style="padding:6px 0;color:var(--muted);font-size:.85rem">No exams yet.</div>';
+  return pgCrumb([{ t: 'All trainings', h: 'home' }, { t: d.isNew ? 'New batch' : 'Edit ' + d.title }]) +
+    '<div class="pg-hero" style="padding-top:6px"><div class="pg-eyebrow">' + (d.isNew ? 'NEW BATCH' : 'EDIT BATCH') + '</div><h2>' + pgE(d.title) + '</h2></div>' +
+    '<div class="pg-panel"><h3>Batch details</h3><p class="hint">Everything here updates the trainee dashboard directly — no Google Sheet needed.</p><div class="pg-form">' +
+    '<label>Title<input data-b="title" value="' + pgE(d.title) + '"></label>' +
+    '<label>Notice heading (optional)<input data-b="meta.holidayTitle" value="' + pgE(d.meta.holidayTitle) + '" placeholder="e.g. Public holiday"></label>' +
+    '<label class="wide">Notice text (optional)<textarea data-b="meta.holidayNote" placeholder="e.g. Training continues on 1 Feb (Federal Territory Day)">' + pgE(d.meta.holidayNote) + '</textarea></label>' +
+    '<label class="wide">Footer note<textarea data-b="meta.footer">' + pgE(d.meta.footer) + '</textarea></label></div></div>' +
+    '<div class="pg-panel" id="pg-sec-classes"><h3>Classes — Schedule page</h3><p class="hint">Type the time like <b>11am–1pm</b>. Trainer title is the role shown before the name (AM, LPO, VPO…).</p>' + dayHtml +
+    '<div class="pg-actions"><button class="pg-btn" data-act="add-day">＋ Add a day</button></div></div>' +
+    '<div class="pg-panel" id="pg-sec-exams"><h3>Exam timetable — Exams page</h3><p class="hint">One exam per box. Put each line on its own row and separate the parts with <b>/</b>, e.g. <b>11am-12pm / Sharon / UR Must Know (ALL) / Zoom</b>.</p>' + exHtml + '<div class="pg-actions"><button class="pg-btn" data-act="add-exam">＋ Add an exam</button></div></div>' +
+    '<div class="pg-panel" id="pg-sec-arrangement"><h3>Treatment room arrangement — Exams page</h3><p class="hint">One block per exam day. Name the rooms, then add an <b>Assessor</b> row (who assesses each room and the subject), <b>Time slots</b> (trainee in each room) and Rest / Lunch.</p>' + arrHtml + '<div class="pg-actions"><button class="pg-btn" data-act="add-aday">＋ Add an exam day</button></div></div>' +
+    '<div class="pg-panel" id="pg-sec-ranking"><h3>Ranking — Ranking page</h3><p class="hint">Points per trainee. The page sorts them highest first and shows the growing plants.</p>' + rkHtml + '<div class="pg-actions"><button class="pg-btn" data-act="add-rank">＋ Add trainee</button><button class="pg-btn" data-act="fill-rank">Fill names from the trainee list</button></div></div>' +
+    '<div class="pg-panel" id="pg-sec-trainees"><h3>Dashboard — trainees, class monitor &amp; 班主任</h3><p class="hint">Shown on the Dashboard and the Trainers &amp; Committee roster. Tap 📷 to attach a photo (it is shrunk automatically).</p>' + trHtml + '<div class="pg-actions"><button class="pg-btn" data-act="add-tr">＋ Add trainee</button></div></div>' +
+    '<div class="pg-savebar"><button class="pg-btn primary" data-act="save">Save &amp; publish</button><button class="pg-btn" data-act="preview">Save &amp; open dashboard</button><button class="pg-btn" data-go="home">Close</button><span class="pg-msg" id="pgSaveMsg"></span></div>';
+}
+function pgSetPath(o, path, v) { const k = path.split('.'); let t = o; while (k.length > 1) t = t[k.shift()]; t[k[0]] = v; }
+function pgKeepScroll(fn) { const y = window.scrollY; fn(); document.getElementById('progRoot').innerHTML = pgViewEditor(); window.scrollTo(0, y); }
+function pgCleanDraft() {
+  const d = JSON.parse(JSON.stringify(PG_DRAFT)); delete d.isNew;
+  d.days = d.days.filter(x => pgValidIso(x[0])).sort((a, b) => a[0].localeCompare(b[0])).map(x => {
+    const sess = x[3].filter(s => (s[0] || '').trim() || (s[1] || '').trim()).map(s => { const c = s.slice(); while (c.length < 8) c.push(''); c[0] = String(c[0]).trim().replace(/\s*[-—]\s*/g, '–'); if (!c[7]) c.length = 7; return c; });
+    return [x[0], pgDow(x[0]), String(pgParse(x[0]).getDate()), sess];
+  });
+  d.dashboardCohort = d.dashboardCohort || ('Cohort - ' + d.title);
+  d.arrangement = (d.arrangement || []).filter(x => (x.date || '').trim());
+  d.ranking = (d.ranking || []).filter(x => (x.name || '').trim());
+  d.exams = (d.exams || []).filter(e => (e.title || '').trim() || (e.lines || '').trim());
+  d.trainees = (d.trainees || []).filter(t => (t.name || '').trim());
+  if (d.days.length) { d.startDate = d.days[0][0]; d.month = d.startDate.slice(0, 7); }
+  return d;
+}
+function pgSave() {
+  const msg = document.getElementById('pgSaveMsg');
+  if (!(PG_DRAFT.title || '').trim()) { alert('Please give the batch a title.'); return false; }
+  const b = pgCleanDraft();
+  if (!b.days.length) { alert('Add at least one training day first.'); return false; }
+  const np = b.newProgram; delete b.newProgram;
+  if (JSON.stringify(PG_STORE).length + JSON.stringify(b).length > 900000) { alert('Too much data (photos are large). Please remove a few photos and save again.'); return false; }
+  if (np && !PG_STORE.programs.some(p => p.id === np.id)) PG_STORE.programs.push(np);
+  const i = PG_STORE.batches.findIndex(x => x.id === b.id);
+  if (i > -1) PG_STORE.batches[i] = b; else PG_STORE.batches.push(b);
+  PG_STORE.hidden = PG_STORE.hidden.filter(x => x !== b.id);
+  PG_DRAFT.isNew = false; PG_DRAFT.newProgram = null; pgInject();
+  if (msg) { msg.className = 'pg-msg'; msg.textContent = 'Saving…'; }
+  return pgSaveRemote().then(() => { if (msg) { msg.className = 'pg-msg ok'; msg.textContent = 'Saved & published for everyone ✓'; } return true; })
+    .catch(() => { if (msg) { msg.className = 'pg-msg warn'; msg.textContent = location.protocol === 'file:' ? 'Preview mode — saved on this device only, not published.' : 'Saved on this device only — could not reach the shared database.'; } return true; });
+}
+
+// ---- events ----
+document.addEventListener('click', function (e) {
+  const t = e.target.closest('[data-go],[data-act]'); if (!t || !document.getElementById('progApp').contains(t)) return;
+  if (t.dataset.go) { pgGo('#' + t.dataset.go); return; }
+  const a = t.dataset.act, i = +t.dataset.i, j = +t.dataset.j;
+  if (a === 'open-prog') pgOpenCurrent(t.dataset.id);
+  else if (a === 'open-batch') { const b = pgFindBatch(t.dataset.id); if (b) pgOpenBatch(b, t.dataset.prog); }
+  else if (a === 'create-draft') pgCreateDraft();
+  else if (a === 'add-day') pgKeepScroll(() => { const last = PG_DRAFT.days.length ? PG_DRAFT.days[PG_DRAFT.days.length - 1][0] : PG_DRAFT.startDate; let n = pgAdd(last, 1); if (pgParse(n).getDay() === 0) n = pgAdd(n, 1); PG_DRAFT.days.push([n, pgDow(n), String(pgParse(n).getDate()), []]); });
+  else if (a === 'rm-day') { if (confirm('Remove this day and all its sessions?')) pgKeepScroll(() => PG_DRAFT.days.splice(i, 1)); }
+  else if (a === 'add-sess') pgKeepScroll(() => PG_DRAFT.days[i][3].push(['', '', 'theory', '', '', 'Zoom', 'new']));
+  else if (a === 'rm-sess') pgKeepScroll(() => PG_DRAFT.days[i][3].splice(j, 1));
+  else if (a === 'add-tr') pgKeepScroll(() => { PG_DRAFT.trainees = PG_DRAFT.trainees || []; PG_DRAFT.trainees.push({ name: '', outlet: '', track: (PG_DRAFT.roles || [])[0] || 'therapist' }); });
+  else if (a === 'rm-tr') pgKeepScroll(() => PG_DRAFT.trainees.splice(i, 1));
+  else if (a === 'sec') { PG_SEC = t.dataset.sec; document.getElementById('progRoot').innerHTML = pgViewEditor(); window.scrollTo(0, 0); }
+  else if (a === 'add-aday') pgKeepScroll(() => { PG_DRAFT.arrangement = PG_DRAFT.arrangement || []; const prev = PG_DRAFT.arrangement[PG_DRAFT.arrangement.length - 1]; PG_DRAFT.arrangement.push({ date: '', title: '', cols: prev ? prev.cols : 'Room 1, Room 2, Room 3', rows: [] }); });
+  else if (a === 'rm-aday') { if (confirm('Remove this exam day?')) pgKeepScroll(() => PG_DRAFT.arrangement.splice(i, 1)); }
+  else if (a === 'add-arow') pgKeepScroll(() => { const k = t.dataset.kind, day = PG_DRAFT.arrangement[i], n = pgCols(day).length; day.rows.push(k === 'assessor' ? { kind: k, slot: 'Assessor', cells: Array.from({ length: n }, () => ({ n: '', s: '' })) } : k === 'slot' ? { kind: k, slot: '', cells: Array.from({ length: n }, () => ({ n: '', s: '' })) } : { kind: k, slot: '', label: k === 'lunch' ? 'Lunch' : 'Rest', cells: [] }); });
+  else if (a === 'rm-arow') pgKeepScroll(() => PG_DRAFT.arrangement[i].rows.splice(j, 1));
+  else if (a === 'add-rank') pgKeepScroll(() => { PG_DRAFT.ranking = PG_DRAFT.ranking || []; PG_DRAFT.ranking.push({ name: '', mark: '0' }); });
+  else if (a === 'rm-rank') pgKeepScroll(() => PG_DRAFT.ranking.splice(i, 1));
+  else if (a === 'fill-rank') pgKeepScroll(() => { PG_DRAFT.ranking = PG_DRAFT.ranking || []; (PG_DRAFT.trainees || []).forEach(x => { const nm = (x.name || '').trim(); if (nm && !PG_DRAFT.ranking.some(r => (r.name || '').trim().toLowerCase() === nm.toLowerCase())) PG_DRAFT.ranking.push({ name: nm, mark: '0' }); }); });
+  else if (a === 'add-exam') pgKeepScroll(() => { PG_DRAFT.exams = PG_DRAFT.exams || []; PG_DRAFT.exams.push({ title: '', date: '', lines: '' }); });
+  else if (a === 'rm-exam') pgKeepScroll(() => PG_DRAFT.exams.splice(i, 1));
+  else if (a === 'save') pgSave();
+  else if (a === 'preview') { const b = PG_DRAFT; Promise.resolve(pgSave()).then(ok => { if (ok) setTimeout(() => { const nb = pgFindBatch(b.id); if (nb) pgOpenBatch(nb, (nb.programIds || [])[0]); }, 300); }); }
+  else if (a === 'del-batch') {
+    const b = pgFindBatch(t.dataset.id);
+    if (b && confirm('Delete "' + b.title + '"? This removes it for everyone.')) {
+      PG_STORE.batches = PG_STORE.batches.filter(x => x.id !== b.id);
+      if (PG_BUILTIN_BATCHES.some(x => x.id === b.id) && PG_STORE.hidden.indexOf(b.id) === -1) PG_STORE.hidden.push(b.id);
+      pgSaveRemote().catch(() => alert('Deleted on this device only — could not reach the shared database.')); pgRoute();
+    }
+  }
+  else if (a === 'add-program') {
+    const name = (prompt('Name of the new training (e.g. Manager Training):') || '').trim(); if (!name) return;
+    const k = PG_STORE.programs.length; let id = pgSlug(name); if (pgProgram(id)) id += '-' + Date.now().toString(36);
+    PG_STORE.programs.push({ id: id, name: name, icon: PG_ICONS[k % PG_ICONS.length], color: PG_COLORS[k % PG_COLORS.length], blurb: 'Training programme for ' + name.replace(/ training$/i, '') + '.' });
+    pgSaveRemote().catch(() => alert('Saved on this device only — could not reach the shared database.')); pgRoute();
+  }
+  else if (a === 'del-program') {
+    if (confirm('Remove this training type?')) { PG_STORE.programs = PG_STORE.programs.filter(x => x.id !== t.dataset.id); pgSaveRemote().catch(() => {}); pgGo('#home'); }
+  }
+});
+function pgPhoto(file, cb) {
+  const fr = new FileReader();
+  fr.onload = function () {
+    const img = new Image();
+    img.onload = function () {
+      const S = 220, c = document.createElement('canvas'); c.width = S; c.height = S;
+      const side = Math.min(img.width, img.height), sx = (img.width - side) / 2, sy = Math.max(0, (img.height - side) / 3);
+      c.getContext('2d').drawImage(img, sx, Math.min(sy, img.height - side), side, side, 0, 0, S, S);
+      cb(c.toDataURL('image/jpeg', 0.75));
+    };
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+document.addEventListener('change', function (e) {
+  const t = e.target; if (!t || t.dataset.photo === undefined || !PG_DRAFT || !t.files || !t.files[0]) return;
+  const i = +t.dataset.photo;
+  pgPhoto(t.files[0], function (data) { PG_DRAFT.trainees[i].photo = data; pgKeepScroll(() => {}); });
+});
+function pgField(e) {
+  const t = e.target; if (!document.getElementById('progApp').contains(t) || !PG_DRAFT) return;
+  if (t.dataset.b) pgSetPath(PG_DRAFT, t.dataset.b, t.value);
+  else if (t.dataset.s) { const p = t.dataset.s.split(','); PG_DRAFT.days[+p[0]][3][+p[1]][+p[2]] = t.value; }
+  else if (t.dataset.day !== undefined) { const i = +t.dataset.day; PG_DRAFT.days[i][0] = t.value; const el = document.getElementById('pgDow' + i); if (el) el.textContent = pgDow(t.value); }
+  else if (t.dataset.ad) { const p = t.dataset.ad.split(','); PG_DRAFT.arrangement[+p[0]][p[1]] = t.value; if (p[1] === 'cols' && e.type === 'change') pgKeepScroll(() => {}); }
+  else if (t.dataset.ar) { const p = t.dataset.ar.split(','); PG_DRAFT.arrangement[+p[0]].rows[+p[1]][p[2]] = t.value; }
+  else if (t.dataset.ac) { const p = t.dataset.ac.split(','); const row = PG_DRAFT.arrangement[+p[0]].rows[+p[1]]; row.cells = row.cells || []; while (row.cells.length <= +p[2]) row.cells.push({ n: '', s: '' }); row.cells[+p[2]][p[3]] = t.value; }
+  else if (t.dataset.rk) { const p = t.dataset.rk.split(','); PG_DRAFT.ranking[+p[0]][p[1]] = t.value; }
+  else if (t.dataset.e) { const p = t.dataset.e.split(','); PG_DRAFT.exams[+p[0]][p[1]] = t.value; }
+  else if (t.dataset.t) { const p = t.dataset.t.split(','); PG_DRAFT.trainees[+p[0]][p[1]] = t.value; }
+}
+document.addEventListener('input', pgField);
+document.addEventListener('change', pgField);
+window.addEventListener('hashchange', pgRoute);
+['trainerViewBtn', 'pinSubmitBtn', 'logoutBtn'].forEach(function (id) {
+  const el = document.getElementById(id); if (el) el.addEventListener('click', function () { setTimeout(pgRoute, 80); });
+});
+// Therapist / Consultant switch shown on the dashboard when the cohort's schedule has a "track" column.
+function pgSyncTrack() {
+  const eb = document.getElementById('pgEditBatch'), mb = document.getElementById('pgManage'); if (!eb) return;
+  eb.style.display = (pgAdmin() && PG_OPEN && pgFindBatch(PG_OPEN)) ? '' : 'none';
+  if (mb) mb.style.display = pgAdmin() ? '' : 'none';
+  document.querySelectorAll('.pg-pagebar').forEach(function (bar) { bar.style.display = (pgAdmin() && PG_OPEN && pgFindBatch(PG_OPEN)) ? '' : 'none'; });
+}
+let PG_WAS_ADMIN = pgAdmin();
+setInterval(function () { const a = pgAdmin(); if (a !== PG_WAS_ADMIN) { PG_WAS_ADMIN = a; pgSyncTrack(); if (!(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) && !PG_DRAFT) pgRoute(); } }, 500);
+const PG_BARS = [['panel-calendar', 'classes', 'calendar', 'Schedule'], ['panel-exams', 'exams', 'exams', 'Exam timetable'], ['panel-ranking', 'ranking', 'ranking', 'Ranking'], ['panel-mentors', 'trainees', 'mentors', 'Dashboard & trainees'], ['panel-dashboard', 'trainees', 'dashboard', 'Dashboard & trainees']];
+PG_BARS.forEach(function (x) {
+  const sec = document.getElementById(x[0]); if (!sec) return;
+  const bar = document.createElement('div'); bar.className = 'pg-pagebar'; bar.id = 'pgbar-' + x[1]; bar.style.display = 'none';
+  bar.innerHTML = '<button type="button" class="pg-btn small" data-pgedit="' + x[1] + '" data-pgtab="' + x[2] + '">✎ Edit ' + x[3] + ' (template)</button>';
+  sec.insertBefore(bar, sec.firstChild);
+});
+(function () { const bar = document.getElementById('pgbar-exams'); if (bar) bar.insertAdjacentHTML('beforeend', ' <button type="button" class="pg-btn small" data-pgedit="arrangement" data-pgtab="exams">✎ Edit Room arrangement (template)</button>'); })();
+document.addEventListener('click', function (e) {
+  const b = e.target.closest('[data-pgedit]'); if (!b || !PG_OPEN) return;
+  PG_TAB = b.dataset.pgtab; pgGo('#edit/' + PG_OPEN + '/' + b.dataset.pgedit);
+});
+const pgManageBtn = document.getElementById('pgManage');
+if (pgManageBtn) pgManageBtn.addEventListener('click', function () { pgGo('#home'); });
+window.syncTrackSwitch = pgSyncTrack;
+const pgEditBtn = document.getElementById('pgEditBatch');
+if (pgEditBtn) pgEditBtn.addEventListener('click', function () { if (PG_OPEN) pgGo('#edit/' + PG_OPEN); });
+const pgLegacyBack = document.getElementById('pgLegacyBack');
+if (pgLegacyBack) pgLegacyBack.addEventListener('click', function () { pgGo('#home'); });
+const pgBrandHome = document.getElementById('brandHome');
+if (pgBrandHome) pgBrandHome.addEventListener('click', function () { pgGo('#home'); });
+pgRoute();
+pgLoadRemote().then(function () { if (PG_READY) pgInject(); if (!PG_DRAFT && !(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) pgRoute(); });
+
 </script>
 </body>
 </html>
