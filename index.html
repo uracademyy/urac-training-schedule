@@ -4481,8 +4481,10 @@ function pgRows(b, cohort) {
     const iso = d[0], dt = pgParse(iso);
     const base = { cohort: cohort, week: wlabel(mon(iso)), day_label: 'DAY ' + (n + 1), date: String(dt.getDate()).padStart(2, '0') + '.' + String(dt.getMonth() + 1).padStart(2, '0') + '.' + dt.getFullYear(), weekday: WD[pgDow(iso)] || '', date_iso: iso, continuation: '' };
     d[3].forEach(s => {
-      const title = String(s[3] || '').trim(), names = String(s[4] || '').trim();
-      const tr = names ? (title && title.indexOf('/') === -1 ? title + ' ' + names : names) : '';
+      const split = x => String(x || '').split(/\s*[\/,]\s*/).map(v => v.trim()).filter(Boolean);
+      const titles = split(s[3]), names = split(s[4]);
+      // one title is shared by everyone; several titles pair up with the names in order
+      const tr = names.map((n, k) => { const t = titles.length === 1 ? titles[0] : (titles[k] || ''); return t ? t + ' ' + n : n; }).join(', ');
       rows.push(Object.assign({}, base, { time_slot: pgSlotNorm(s[0]), activity: String(s[1] || '') + (s[7] ? '\n' + s[7] : ''), trainers: tr, venue: /onsite/i.test(s[5]) ? 'ONSITE' : '', track: both ? (s[6] === 'urac' ? 'Therapist' : s[6] === 'consultant' ? 'Consultant' : '') : '' }));
     });
   });
