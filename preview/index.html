@@ -4435,7 +4435,7 @@ function pgProgram(id) { return pgPrograms().find(p => p.id === id); }
 function pgBatches() {
   const map = new Map();
   PG_BUILTIN_BATCHES.forEach(b => map.set(b.id, pgWithPresets(b)));
-  PG_STORE.batches.forEach(b => map.set(b.id, (b.id === 'jan-2027' && b.batchLabel === undefined) ? Object.assign({}, b, { batchLabel: 'Batch 37' }) : b));
+  PG_STORE.batches.forEach(b => map.set(b.id, (b.id === 'jan-2027' && b.batchLabelConsultant === undefined) ? Object.assign({}, b, { batchLabel: b.batchLabel === undefined ? 'Batch 37' : b.batchLabel, batchLabelTherapist: b.batchLabelTherapist !== undefined ? b.batchLabelTherapist : (b.batchLabel === undefined ? 'Batch 37' : b.batchLabel), batchLabelConsultant: 'New Consultant' }) : b));
   return Array.from(map.values()).filter(b => PG_STORE.hidden.indexOf(b.id) === -1)
     .sort((a, b) => String(b.startDate || '').localeCompare(String(a.startDate || '')));
 }
@@ -4493,6 +4493,11 @@ function pgInject() {
   PG_BUILTIN_BATCHES.forEach(b => { if (PG_STORE.hidden.indexOf(b.id) !== -1) delete CALENDAR[pgCohort(b)]; });
   pgBatches().forEach(b => { CALENDAR[pgCohort(b)] = pgRows(b, pgCohort(b)); });
 }
+function pgLabelFor(b, track) {
+  const th = b.batchLabelTherapist !== undefined ? b.batchLabelTherapist : (b.batchLabel || ''), co = b.batchLabelConsultant !== undefined ? b.batchLabelConsultant : (b.batchLabel || '');
+  if (track === 'therapist') return th; if (track === 'consultant') return co;
+  return b.batchLabel || th || co || '';
+}
 function pgMonitorFor(b, track) {
   const th = b.classMonitorTherapist || '', co = b.classMonitorConsultant || '', one = b.classMonitor || '';
   if (track === 'therapist') return th || one;
@@ -4502,7 +4507,7 @@ function pgMonitorFor(b, track) {
 }
 function pgInjectTrainees(b, track) {
   MENTORS = MENTORS.filter(m => PG_MROWS.indexOf(m) === -1); PG_MROWS = [];
-  CURRENT_BATCH_LABEL = b ? (b.batchLabel || '') : CURRENT_BATCH_LABEL_ORIG;
+  CURRENT_BATCH_LABEL = b ? pgLabelFor(b, track) : CURRENT_BATCH_LABEL_ORIG;
   if (!b) return;
   (b.trainees || []).forEach(t => { if ((t.name || '').trim() && t.photo) TRAINEE_PHOTOS[t.name.trim().toLowerCase()] = t.photo; });
   const list = (b.trainees || []).filter(t => (t.name || '').trim() && (track === 'all' || !t.track || t.track === track || b.layout === 'single'));
@@ -4572,7 +4577,7 @@ function pgPresetArr(n) {
       { kind: 'rest', slot: '11:45am-11:55am', label: 'Rest', cells: [] }, { kind: 'slot', slot: '11:55am-12:40pm', cells: c(5) }] }
   ];
 }
-function pgWithPresets(b) { return (b.id === 'jan-2027' && !b.exams) ? Object.assign({}, b, { batchLabel: 'Batch 37', classMonitor: '', headTeacher: '', exams: pgPresetExams(0), arrangement: pgPresetArr(0) }) : b; }
+function pgWithPresets(b) { return (b.id === 'jan-2027' && !b.exams) ? Object.assign({}, b, { batchLabel: 'Batch 37', batchLabelTherapist: 'Batch 37', batchLabelConsultant: 'New Consultant', classMonitor: '', headTeacher: '', exams: pgPresetExams(0), arrangement: pgPresetArr(0) }) : b; }
 function pgCols(day) { return String(day.cols || '').split(',').map(x => x.trim()).filter(Boolean); }
 function pgArrRows(b) {
   const out = [];
@@ -4716,11 +4721,13 @@ function pgCreateDraft() {
     } else programIds = [aud.slice(2)];
   }
   const p = ym.split('-'); const title = PG_MONTHS[+p[1] - 1] + ' ' + p[0];
-  const draft = { id: 'b' + Date.now().toString(36), isNew: true, title: title, month: ym, startDate: start, programIds: programIds, roles: roles, layout: layout, meta: { holidayTitle: '', holidayNote: '', footer: 'New Staff Training · ' + title }, trainees: [], batchLabel: '', classMonitor: '', classMonitorTherapist: '', classMonitorConsultant: '', headTeacher: '', exams: [], arrangement: [], ranking: [], days: [], newProgram: newProgram };
+  const draft = { id: 'b' + Date.now().toString(36), isNew: true, title: title, month: ym, startDate: start, programIds: programIds, roles: roles, layout: layout, meta: { holidayTitle: '', holidayNote: '', footer: 'New Staff Training · ' + title }, trainees: [], batchLabel: '', batchLabelTherapist: '', batchLabelConsultant: '', classMonitor: '', classMonitorTherapist: '', classMonitorConsultant: '', headTeacher: '', exams: [], arrangement: [], ranking: [], days: [], newProgram: newProgram };
   const tplId = document.getElementById('pgNewTpl').value, tpl = tplId ? pgFindBatch(tplId) : null;
   if (tpl) {
     const shift = pgDiff(tpl.startDate || (tpl.days[0] || [])[0], start);
     if (tpl.batchLabel) draft.batchLabel = String(tpl.batchLabel).replace(/\d+/, m => String(+m + 1));
+    if (tpl.batchLabelTherapist) draft.batchLabelTherapist = String(tpl.batchLabelTherapist).replace(/\d+/, m => String(+m + 1));
+    if (tpl.batchLabelConsultant) draft.batchLabelConsultant = tpl.batchLabelConsultant;
     draft.exams = (tpl.exams || []).map(e => ({ title: e.title, date: pgShiftText(e.date, shift), lines: e.lines }));
     draft.arrangement = (tpl.arrangement || []).map(d => ({ date: pgShiftText(d.date, shift), title: d.title, cols: d.cols, rows: (d.rows || []).map(r => ({ kind: r.kind, slot: r.slot, label: r.label, cells: (r.cells || []).map(x => r.kind === 'assessor' ? { n: x.n, s: x.s } : { n: '', s: '' }) })) }));
     draft.days = tpl.days.map(d => {
@@ -4761,7 +4768,7 @@ function pgViewEditorRaw() {
   }).join('');
   const monOpts = (cur, track) => '<option value="">—</option>' + (d.trainees || []).filter(t => (t.name || '').trim() && (!track || !t.track || t.track === track)).map(t => '<option' + (t.name === cur ? ' selected' : '') + '>' + pgE(t.name) + '</option>').join('') + ((cur && !(d.trainees || []).some(t => t.name === cur)) ? '<option selected>' + pgE(cur) + '</option>' : '');
   const monHtml = both ? '<label>Class Monitor — Therapist<select data-b="classMonitorTherapist">' + monOpts(d.classMonitorTherapist, 'therapist') + '</select></label><label>Class Monitor — Consultant<select data-b="classMonitorConsultant">' + monOpts(d.classMonitorConsultant, 'consultant') + '</select></label>' : '<label>Class Monitor<select data-b="classMonitor">' + monOpts(d.classMonitor, '') + '</select></label>';
-  const trHtml = '<div class="pg-form" style="margin-bottom:12px"><label>Batch label shown on Dashboard<input data-b="batchLabel" value="' + pgE(d.batchLabel || '') + '" placeholder="e.g. Batch 37"></label>' + monHtml + '<label>班主任 (head teacher)<input data-b="headTeacher" value="' + pgE(d.headTeacher || '') + '" placeholder="e.g. AM Nicole"></label></div>' +
+  const trHtml = '<div class="pg-form" style="margin-bottom:12px">' + (both ? '<label>Dashboard greeting — Therapist<input data-b="batchLabelTherapist" value="' + pgE(d.batchLabelTherapist !== undefined ? d.batchLabelTherapist : (d.batchLabel || '')) + '" placeholder="e.g. Batch 37"></label><label>Dashboard greeting — Consultant<input data-b="batchLabelConsultant" value="' + pgE(d.batchLabelConsultant !== undefined ? d.batchLabelConsultant : (d.batchLabel || '')) + '" placeholder="e.g. New Consultant"></label>' : '<label>Dashboard greeting<input data-b="batchLabel" value="' + pgE(d.batchLabel || '') + '" placeholder="e.g. Batch 37"></label>') + '' + monHtml + '<label>班主任 (head teacher)<input data-b="headTeacher" value="' + pgE(d.headTeacher || '') + '" placeholder="e.g. AM Nicole"></label></div>' +
     (d.trainees || []).map((t, i) => '<div class="pg-tr pg-trp"><span class="pg-ph">' + (t.photo ? '<img src="' + pgE(t.photo) + '" alt="">' : '👤') + '</span><input data-t="' + i + ',name" value="' + pgE(t.name) + '" placeholder="Trainee name"><input data-t="' + i + ',outlet" value="' + pgE(t.outlet || '') + '" placeholder="Outlet"><select data-t="' + i + ',track"' + (both ? '' : ' style="visibility:hidden"') + '>' + pgOpt([['therapist', 'Therapist'], ['consultant', 'Consultant']], t.track) + '</select><label class="pg-btn small pg-up">📷 ' + (t.photo ? 'Change' : 'Photo') + '<input type="file" accept="image/*" data-photo="' + i + '" hidden></label><button class="x" data-act="rm-tr" data-i="' + i + '">✕</button></div>').join('');
   const arrHtml = (d.arrangement || []).map((day, di) => {
     const cols = pgCols(day), grid = 'grid-template-columns:110px repeat(' + Math.max(cols.length, 1) + ',minmax(90px,1fr)) 28px';
